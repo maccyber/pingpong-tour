@@ -50,6 +50,12 @@ export default function Navbar() {
             </Link>
             {segments.length > 0 && (
               <nav className="hidden sm:flex flex-wrap items-center gap-2 min-w-0 text-sm text-muted-foreground mt-1">
+                {/* Always start breadcrumb with Home */}
+                <div className="flex items-center gap-2 min-w-0">
+                  <Link href="/" className="hover:text-foreground truncate">
+                    Home
+                  </Link>
+                </div>
                 {segments.map((seg, i) => {
                   const href = "/" + segments.slice(0, i + 1).join("/")
                   const isLast = i === segments.length - 1
