@@ -25,32 +25,6 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground">
-              <Trophy className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-balance">PingPongTournament.app</h1>
-              <p className="text-xs text-muted-foreground">Table Tennis Tournament Manager</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            {session && (
-              <Link href="/tournament/new">
-                <Button className="bg-primary hover:bg-primary/90">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Tournament
-                </Button>
-              </Link>
-            )}
-            <UserMenu />
-          </div>
-        </div>
-      </header>
-
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         {/* Stats Overview */}
@@ -74,7 +48,7 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">Total Players</p>
-                  <p className="text-3xl font-bold text-secondary">{totalPlayers}</p>
+                  <p className="text-3xl font-bold text-foreground">{totalPlayers}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
                   <Users className="w-6 h-6 text-secondary" />

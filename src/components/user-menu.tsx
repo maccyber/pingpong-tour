@@ -2,6 +2,7 @@
 
 import { useSession, signIn, signOut } from "next-auth/react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Plus } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,9 +12,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
+import { useRouter } from "next/navigation"
 
 export default function UserMenu() {
   const { data: session, status } = useSession()
+  const router = useRouter()
 
   if (status === "loading") {
     return <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
@@ -33,18 +36,37 @@ export default function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
+          aria-label="Open user menu"
+          title={name}
           className="group inline-flex items-center gap-2 rounded-md px-2 py-1.5 cursor-pointer hover:bg-accent focus:outline-none transition-colors"
         >
           <Avatar className="ring-1 ring-transparent group-hover:ring-muted-foreground/20 transition">
             <AvatarImage src={image} alt={name} />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
-          <span className="text-sm font-medium group-hover:opacity-90">{name}</span>
+          {/* Hide the user name on small screens to avoid overflow */}
+          <span className="hidden sm:inline text-sm font-medium group-hover:opacity-90 max-w-[160px] truncate">
+            {name}
+          </span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel className="max-w-[220px] truncate">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {/* Small screens: expose Create action inside the menu */}
+        {session && (
+          <DropdownMenuItem
+            className="sm:hidden"
+            onSelect={(e) => {
+              e.preventDefault()
+              router.push("/tournament/new")
+            }}
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            New Tournament
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuSeparator className="sm:hidden" />
         <DropdownMenuItem onClick={() => signOut()}>Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

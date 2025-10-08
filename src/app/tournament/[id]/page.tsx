@@ -74,59 +74,55 @@ export default function TournamentPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b bg-card">
-        <div className="container mx-auto px-4 py-4">
-          <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Dashboard
-          </Link>
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-6 md:py-8">
+        <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Dashboard
+        </Link>
 
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-4">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
-                <Badge className="bg-primary capitalize">{tournament.status.replace(/[-_]/g, " ")}</Badge>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {tournament.type === "single" ? "Single" : "Double"} Elimination • {tournament.date}
-              </p>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-2 md:mt-4">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
+              <Badge className="bg-primary capitalize">{tournament.status.replace(/[-_]/g, " ")}</Badge>
             </div>
+            <p className="text-sm text-muted-foreground">
+              {tournament.type === "single" ? "Single" : "Double"} Elimination • {tournament.date}
+            </p>
+          </div>
 
-            <div className="flex gap-2 items-center">
-              {tournament.canEdit && (
-                <Button variant="destructive" size="sm" onClick={() => {
-                  if (confirm("Delete this tournament? This cannot be undone.")) {
-                    deleteTournament.mutate({ id: tournamentId })
-                  }
-                }}>
-                  <Trash className="w-4 h-4 mr-2" />
-                  Delete
-                </Button>
-              )}
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Export
+          <div className="flex gap-1.5 sm:gap-2 items-center">
+            {tournament.canEdit && (
+              <Button variant="destructive" size="sm" onClick={() => {
+                if (confirm("Delete this tournament? This cannot be undone.")) {
+                  deleteTournament.mutate({ id: tournamentId })
+                }
+              }}>
+                <Trash className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Delete</span>
               </Button>
-              <UserMenu />
-            </div>
+            )}
+            <Button variant="outline" size="sm" aria-label="Export">
+              <Download className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Export</span>
+            </Button>
           </div>
         </div>
-      </header>
 
-      {/* Stats Bar */}
-      <div className="border-b bg-card">
-        <div className="container mx-auto px-4 py-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Users className="w-5 h-5 text-primary" />
+        {/* Stats Bar */}
+        <div className="border-b bg-card mt-4">
+          <div className="container mx-auto px-4 py-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Players</p>
+                  <p className="text-lg font-bold">{tournament.players.length}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Players</p>
-                <p className="text-lg font-bold">{tournament.players.length}</p>
-              </div>
-            </div>
 
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center">
@@ -162,11 +158,9 @@ export default function TournamentPage() {
               </div>
             </div>
           </div>
+          </div>
         </div>
-      </div>
 
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
         <Tabs defaultValue="bracket" className="w-full">
           <TabsList className="mb-6">
             <TabsTrigger value="bracket">Bracket</TabsTrigger>

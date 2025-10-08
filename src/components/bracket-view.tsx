@@ -40,12 +40,15 @@ export default function BracketView({ matches, onMatchClick }: BracketViewProps)
   }
 
   return (
-    <div className="overflow-x-auto pb-4">
-      <div className="inline-flex gap-8 min-w-full">
+    <div className="md:overflow-x-auto pb-4">
+      <div className="flex flex-col md:inline-flex md:flex-row gap-6 md:gap-8 md:min-w-full">
         {rounds.map((round, roundIndex) => (
-          <div key={roundIndex} className="flex flex-col gap-4" style={{ minWidth: "280px" }}>
-            <h3 className="text-lg font-bold text-center mb-2">{round.name}</h3>
-            <div className="flex flex-col justify-around gap-4" style={{ minHeight: "600px" }}>
+          <div
+            key={roundIndex}
+            className="flex flex-col gap-4 w-full md:min-w-[280px] md:w-auto"
+          >
+            <h3 className="text-lg font-bold text-center md:text-center mb-2">{round.name}</h3>
+            <div className="flex flex-col gap-4 md:justify-around md:min-h-[600px]">
               {round.matches.map((match) => (
                 <Card
                   key={match.id}
