@@ -75,6 +75,9 @@ export default function Navbar() {
           <Link href="/game" className="hidden sm:inline-block">
             <Button variant="outline">Game</Button>
           </Link>
+          <Link href="/rules" className="hidden sm:inline-block">
+            <Button variant="outline">Rules</Button>
+          </Link>
           {session && (
             <Link href="/tournament/new" className="hidden sm:inline-block">
               <Button aria-label="New Tournament" className="bg-primary hover:bg-primary/90">

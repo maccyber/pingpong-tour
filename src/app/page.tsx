@@ -107,14 +107,14 @@ export default function DashboardPage() {
                               ? "default"
                               : tournament.status === "upcoming"
                                 ? "secondary"
-                                : "outline"
+                                : "default"
                           }
                           className={
                             tournament.status === "in_progress"
                               ? "bg-primary"
                               : tournament.status === "upcoming"
                                 ? "bg-secondary"
-                                : ""
+                                : "bg-black text-white"
                           }
                         >
                           {tournament.status.replace(/[-_]/g, " ")}

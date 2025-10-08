@@ -85,7 +85,17 @@ export default function TournamentPage() {
           <div>
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
-              <Badge className="bg-primary capitalize">{tournament.status.replace(/[-_]/g, " ")}</Badge>
+              <Badge
+                className={
+                  tournament.status === "in_progress"
+                    ? "bg-primary"
+                    : tournament.status === "upcoming"
+                      ? "bg-secondary"
+                      : "bg-black text-white"
+                }
+              >
+                {tournament.status.replace(/[-_]/g, " ")}
+              </Badge>
             </div>
               <p className="text-sm text-muted-foreground">
                 {tournament.type === "single" ? "Single" : "Double"} Elimination • Best of {tournament.bestOf ?? 5} • {tournament.date}
