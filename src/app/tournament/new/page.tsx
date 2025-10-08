@@ -11,11 +11,23 @@ import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { generateSingleEliminationBracket, saveTournament } from "@/lib/tournament-utils"
-import type { Tournament, Player } from "@/lib/types"
+import { trpc } from "@/trpc/client"
+import { useSession } from "next-auth/react"
 
 export default function NewTournamentPage() {
+  const { data: session, status } = useSession()
   const router = useRouter()
+  const utils = trpc.useUtils()
+  const createTournament = trpc.tournament.create.useMutation({
+    onSuccess: async (res) => {
+      await utils.tournament.list.invalidate()
+      router.push(`/tournament/${res.id}`)
+    },
+    onError: (err) => {
+      console.error("Create tournament failed:", err)
+      alert(err.message || "Failed to create tournament")
+    },
+  })
   const [tournamentName, setTournamentName] = useState("")
   const [tournamentDate, setTournamentDate] = useState("")
   const [tournamentType, setTournamentType] = useState<"single" | "double">("single")
@@ -36,28 +48,26 @@ export default function NewTournamentPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    const tournamentId = `tournament-${Date.now()}`
-
-    const playerObjects: Player[] = players.map((name, index) => ({
-      id: `player-${index}`,
-      name,
-    }))
-
-    const matches = generateSingleEliminationBracket(playerObjects)
-
-    const tournament: Tournament = {
-      id: tournamentId,
+    createTournament.mutate({
       name: tournamentName,
       date: tournamentDate,
       type: tournamentType,
-      status: "upcoming",
-      players: playerObjects,
-      matches,
-      createdAt: new Date().toISOString(),
-    }
+      players,
+    })
+  }
 
-    saveTournament(tournament)
-    router.push(`/tournament/${tournamentId}`)
+  if (status !== "loading" && !session) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-2">Sign in required</h2>
+          <p className="text-muted-foreground mb-4">Please sign in to create a tournament.</p>
+          <Link href="/">
+            <Button>Back to Dashboard</Button>
+          </Link>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -198,9 +208,9 @@ export default function NewTournamentPage() {
             <Button
               type="submit"
               className="flex-1 bg-primary hover:bg-primary/90"
-              disabled={!tournamentName || !tournamentDate || players.length < 2}
+              disabled={!tournamentName || !tournamentDate || players.length < 2 || createTournament.isPending}
             >
-              Create Tournament
+              {createTournament.isPending ? "Creating..." : "Create Tournament"}
             </Button>
             <Link href="/" className="flex-1">
               <Button type="button" variant="outline" className="w-full bg-transparent">

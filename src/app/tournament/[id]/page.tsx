@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ArrowLeft, Download, Settings, Trophy, Users } from "lucide-react"
+import { ArrowLeft, Download, Settings, Trophy, Users, Trash } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -9,16 +9,25 @@ import Link from "next/link"
 import BracketView from "@/components/bracket-view"
 import StandingsTable from "@/components/standings-table"
 import MatchModal from "@/components/match-modal"
-import { getTournamentById } from "@/lib/tournament-utils"
 import type { Tournament, Match } from "@/lib/types"
 import { useParams, useRouter } from "next/navigation"
+import { trpc } from "@/trpc/client"
+import UserMenu from "@/components/user-menu"
 
 export default function TournamentPage() {
   const params = useParams()
   const router = useRouter()
   const tournamentId = params.id as string
 
-  const [tournament, setTournament] = useState<Tournament | null>(null)
+  const utils = trpc.useUtils()
+  const { data: tournament, refetch } = trpc.tournament.byId.useQuery({ id: tournamentId }, { enabled: tournamentId !== "new" })
+  const deleteTournament = trpc.tournament.delete.useMutation({
+    onSuccess: async () => {
+      await utils.tournament.list.invalidate()
+      router.push("/")
+    },
+    onError: (err) => alert(err.message || "Failed to delete tournament"),
+  })
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
 
   useEffect(() => {
@@ -26,14 +35,10 @@ export default function TournamentPage() {
       router.replace("/tournament/new")
       return
     }
-
-    const loadedTournament = getTournamentById(tournamentId)
-    setTournament(loadedTournament)
   }, [tournamentId, router])
 
-  const handleMatchUpdate = () => {
-    const loadedTournament = getTournamentById(tournamentId)
-    setTournament(loadedTournament)
+  const handleMatchUpdate = async () => {
+    await refetch()
     setSelectedMatch(null)
   }
 
@@ -55,9 +60,9 @@ export default function TournamentPage() {
     )
   }
 
-  const matchesCompleted = tournament.matches.filter((m) => m.winner).length
+  const matchesCompleted = tournament.matches.filter((m: Match) => m.winner).length
   const matchesTotal = tournament.matches.length
-  const currentRound = tournament.matches.find((m) => !m.winner)?.round || "Completed"
+  const currentRound = tournament.matches.find((m: Match) => !m.winner)?.round || "Completed"
 
   return (
     <div className="min-h-screen bg-background">
@@ -73,22 +78,29 @@ export default function TournamentPage() {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
-                <Badge className="bg-primary capitalize">{tournament.status.replace("-", " ")}</Badge>
+                <Badge className="bg-primary capitalize">{tournament.status.replace(/[-_]/g, " ")}</Badge>
               </div>
               <p className="text-sm text-muted-foreground">
                 {tournament.type === "single" ? "Single" : "Double"} Elimination • {tournament.date}
               </p>
             </div>
 
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <Settings className="w-4 h-4 mr-2" />
-                Settings
-              </Button>
+            <div className="flex gap-2 items-center">
+              {tournament.canEdit && (
+                <Button variant="destructive" size="sm" onClick={() => {
+                  if (confirm("Delete this tournament? This cannot be undone.")) {
+                    deleteTournament.mutate({ id: tournamentId })
+                  }
+                }}>
+                  <Trash className="w-4 h-4 mr-2" />
+                  Delete
+                </Button>
+              )}
               <Button variant="outline" size="sm">
                 <Download className="w-4 h-4 mr-2" />
                 Export
               </Button>
+              <UserMenu />
             </div>
           </div>
         </div>
@@ -154,7 +166,7 @@ export default function TournamentPage() {
           </TabsList>
 
           <TabsContent value="bracket">
-            <BracketView matches={tournament.matches} onMatchClick={setSelectedMatch} />
+            <BracketView matches={tournament.matches} onMatchClick={tournament.canEdit ? setSelectedMatch : () => {}} />
           </TabsContent>
 
           <TabsContent value="standings">

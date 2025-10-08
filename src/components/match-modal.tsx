@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import type { Match } from "@/lib/types"
-import { updateMatch } from "@/lib/tournament-utils"
+import { trpc } from "@/trpc/client"
 
 interface MatchModalProps {
   match: Match
@@ -19,12 +19,15 @@ interface MatchModalProps {
 export default function MatchModal({ match, tournamentId, onClose, onUpdate }: MatchModalProps) {
   const [score1, setScore1] = useState(match.score1?.toString() || "")
   const [score2, setScore2] = useState(match.score2?.toString() || "")
+  const updateMatch = trpc.tournament.updateMatch.useMutation({
+    onSuccess: () => onUpdate(),
+    onError: (err) => alert(err.message || "Not allowed"),
+  })
 
   const handleSave = () => {
     const s1 = Number.parseInt(score1) || 0
     const s2 = Number.parseInt(score2) || 0
-    updateMatch(tournamentId, match.id, s1, s2)
-    onUpdate()
+    updateMatch.mutate({ tournamentId, matchId: match.id, score1: s1, score2: s2 })
   }
 
   const determineWinner = () => {
@@ -99,8 +102,8 @@ export default function MatchModal({ match, tournamentId, onClose, onUpdate }: M
 
           {/* Actions */}
           <div className="flex gap-3">
-            <Button onClick={handleSave} className="flex-1 bg-primary hover:bg-primary/90">
-              Save Score
+            <Button onClick={handleSave} className="flex-1 bg-primary hover:bg-primary/90" disabled={updateMatch.isPending}>
+              {updateMatch.isPending ? "Saving..." : "Save Score"}
             </Button>
             <Button onClick={onClose} variant="outline" className="flex-1 bg-transparent">
               Cancel

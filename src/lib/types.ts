@@ -20,8 +20,9 @@ export interface Tournament {
   name: string
   date: string
   type: "single" | "double"
-  status: "upcoming" | "in-progress" | "completed"
+  status: "upcoming" | "in_progress" | "completed"
   players: Player[]
   matches: Match[]
   createdAt: string
+  canEdit?: boolean
 }

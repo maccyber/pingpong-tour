@@ -1,4 +1,4 @@
-import type { Player, Match, Tournament } from "./types"
+import type { Player, Match } from "./types"
 
 function getRoundName(totalRounds: number, roundIndex: number): string {
   const matchesInRound = Math.pow(2, totalRounds - roundIndex - 1)
@@ -104,75 +104,4 @@ export function generateSingleEliminationBracket(players: Player[]): Match[] {
 
   return matches
 }
-
-export function saveTournament(tournament: Tournament): void {
-  const tournaments = getTournaments()
-  const existingIndex = tournaments.findIndex((t) => t.id === tournament.id)
-
-  if (existingIndex >= 0) {
-    tournaments[existingIndex] = tournament
-  } else {
-    tournaments.push(tournament)
-  }
-
-  localStorage.setItem("tournaments", JSON.stringify(tournaments))
-}
-
-export function getTournaments(): Tournament[] {
-  if (typeof window === "undefined") return []
-  const data = localStorage.getItem("tournaments")
-  return data ? JSON.parse(data) : []
-}
-
-export function getTournamentById(id: string): Tournament | null {
-  const tournaments = getTournaments()
-  return tournaments.find((t) => t.id === id) || null
-}
-
-export function updateMatch(tournamentId: string, matchId: string, score1: number, score2: number): void {
-  const tournament = getTournamentById(tournamentId)
-  if (!tournament) return
-
-  const match = tournament.matches.find((m) => m.id === matchId)
-  if (!match) return
-
-  // Auto-resolve BYE matches if somehow triggered
-  if (match.player1 === "BYE" && match.player2 !== "BYE") {
-    match.winner = match.player2
-    match.score1 = 0
-    match.score2 = 0
-  } else if (match.player2 === "BYE" && match.player1 !== "BYE") {
-    match.winner = match.player1
-    match.score1 = 0
-    match.score2 = 0
-  } else {
-    match.score1 = score1
-    match.score2 = score2
-    match.winner = score1 > score2 ? match.player1 : match.player2
-  }
-
-  // Update next round match with winner
-  const nextRoundIndex = match.roundIndex + 1
-  const nextMatchIndex = Math.floor(match.matchIndex / 2)
-  const nextMatch = tournament.matches.find((m) => m.roundIndex === nextRoundIndex && m.matchIndex === nextMatchIndex)
-
-  if (nextMatch && match.winner) {
-    if (match.matchIndex % 2 === 0) {
-      nextMatch.player1 = match.winner
-    } else {
-      nextMatch.player2 = match.winner
-    }
-  }
-
-  // Update tournament status
-  const completedMatches = tournament.matches.filter((m) => m.winner).length
-  const totalMatches = tournament.matches.length
-
-  if (completedMatches === totalMatches) {
-    tournament.status = "completed"
-  } else if (completedMatches > 0) {
-    tournament.status = "in-progress"
-  }
-
-  saveTournament(tournament)
-}
+// LocalStorage-based helpers removed. Persistence now handled by tRPC/Prisma.

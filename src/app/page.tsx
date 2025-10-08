@@ -1,24 +1,27 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useMemo } from "react"
 import { Plus, Trophy, Users, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
-import { getTournaments } from "@/lib/tournament-utils"
+import UserMenu from "@/components/user-menu"
+import { useSession } from "next-auth/react"
 import type { Tournament } from "@/lib/types"
+import { trpc } from "@/trpc/client"
 
 export default function DashboardPage() {
-  const [tournaments, setTournaments] = useState<Tournament[]>([])
+  const { data: session } = useSession()
+  const { data } = trpc.tournament.list.useQuery()
+  const tournaments: Tournament[] = Array.isArray(data) ? data : []
 
-  useEffect(() => {
-    setTournaments(getTournaments())
-  }, [])
-
-  const activeTournaments = tournaments.filter((t) => t.status === "in-progress").length
-  const totalPlayers = tournaments.reduce((acc, t) => acc + t.players.length, 0)
-  const matchesPlayed = tournaments.reduce((acc, t) => acc + t.matches.filter((m) => m.winner).length, 0)
+  const { activeTournaments, totalPlayers, matchesPlayed } = useMemo(() => {
+    const active = tournaments.filter((t) => t.status === "in_progress").length
+    const players = tournaments.reduce((acc, t) => acc + t.players.length, 0)
+    const played = tournaments.reduce((acc, t) => acc + t.matches.filter((m) => m.winner).length, 0)
+    return { activeTournaments: active, totalPlayers: players, matchesPlayed: played }
+  }, [tournaments])
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,16 +33,21 @@ export default function DashboardPage() {
               <Trophy className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-balance">PingPong Pro</h1>
-              <p className="text-xs text-muted-foreground">Tournament Manager</p>
+              <h1 className="text-xl font-bold text-balance">PingPongTournament.app</h1>
+              <p className="text-xs text-muted-foreground">Table Tennis Tournament Manager</p>
             </div>
           </div>
-          <Link href="/tournament/new">
-            <Button className="bg-primary hover:bg-primary/90">
-              <Plus className="w-4 h-4 mr-2" />
-              New Tournament
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            {session && (
+              <Link href="/tournament/new">
+                <Button className="bg-primary hover:bg-primary/90">
+                  <Plus className="w-4 h-4 mr-2" />
+                  New Tournament
+                </Button>
+              </Link>
+            )}
+            <UserMenu />
+          </div>
         </div>
       </header>
 
@@ -121,21 +129,21 @@ export default function DashboardPage() {
                       <div className="flex items-start justify-between mb-2">
                         <Badge
                           variant={
-                            tournament.status === "in-progress"
+                            tournament.status === "in_progress"
                               ? "default"
                               : tournament.status === "upcoming"
                                 ? "secondary"
                                 : "outline"
                           }
                           className={
-                            tournament.status === "in-progress"
+                            tournament.status === "in_progress"
                               ? "bg-primary"
                               : tournament.status === "upcoming"
                                 ? "bg-secondary"
                                 : ""
                           }
                         >
-                          {tournament.status.replace("-", " ")}
+                          {tournament.status.replace(/[-_]/g, " ")}
                         </Badge>
                         <Trophy className="w-5 h-5 text-muted-foreground" />
                       </div>
@@ -161,17 +169,19 @@ export default function DashboardPage() {
               ))}
 
               {/* Create New Card */}
-              <Link href="/tournament/new">
-                <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full border-dashed border-2 flex items-center justify-center min-h-[240px]">
-                  <CardContent className="text-center py-8">
-                    <div className="w-16 h-16 rounded-full bg-accent mx-auto mb-4 flex items-center justify-center">
-                      <Plus className="w-8 h-8 text-muted-foreground" />
-                    </div>
-                    <h3 className="font-semibold mb-2">Create Tournament</h3>
-                    <p className="text-sm text-muted-foreground">Start a new competition</p>
-                  </CardContent>
-                </Card>
-              </Link>
+              {session && (
+                <Link href="/tournament/new">
+                  <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full border-dashed border-2 flex items-center justify-center min-h-[240px]">
+                    <CardContent className="text-center py-8">
+                      <div className="w-16 h-16 rounded-full bg-accent mx-auto mb-4 flex items-center justify-center">
+                        <Plus className="w-8 h-8 text-muted-foreground" />
+                      </div>
+                      <h3 className="font-semibold mb-2">Create Tournament</h3>
+                      <p className="text-sm text-muted-foreground">Start a new competition</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              )}
             </div>
           )}
         </div>
