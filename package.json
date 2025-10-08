@@ -7,9 +7,11 @@
     "db:up": "bash scripts/run-postgres.sh",
     "db:down": "bash scripts/stop-postgres.sh",
     "build": "next build",
+    "vercel-build": "pnpm prisma migrate deploy && pnpm build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.10.0",
