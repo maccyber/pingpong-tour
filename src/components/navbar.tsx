@@ -44,8 +44,9 @@ export default function Navbar() {
           </div>
           <div className="min-w-0">
             <Link href="/" className="inline-block min-w-0">
-              <div className="text-xl font-bold truncate">PingPongTournament</div>
-              <div className="hidden sm:block text-xs text-muted-foreground">Table Tennis Tournament Manager</div>
+              <span className="sr-only">PingPongTournament</span>
+              <div className="hidden lg:block text-xl font-bold truncate">PingPongTournament</div>
+              <div className="hidden lg:block text-xs text-muted-foreground">Table Tennis Tournament Manager</div>
             </Link>
             {segments.length > 0 && (
               <nav className="hidden sm:flex flex-wrap items-center gap-2 min-w-0 text-sm text-muted-foreground mt-1">
