@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "PingPongTournament.app",
     template: "%s | PingPongTournament.app",
   },
-  description: "PingPongTournament.app – track matches, rankings, and stats for your table tennis tournaments.",
+  description: "PingPongTournament.app – track matches, rankings, and stats for your table tennis tournaments — free.",
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     "matches",
     "rankings",
     "stats",
+    "free",
+    "free ping pong",
+    "free table tennis tournament manager",
   ],
   applicationName: "PingPongTournament.app",
   authors: [{ name: "PingPongTournament.app" }],
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PingPongTournament.app",
     description:
-      "Track matches, rankings, and stats for your table tennis tournaments.",
+      "Track matches, rankings, and stats for your table tennis tournaments — free.",
     siteName: "PingPongTournament.app",
     locale: "en_US",
     type: "website",
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PingPongTournament.app",
     description:
-      "Track matches, rankings, and stats for your table tennis tournaments.",
+      "Track matches, rankings, and stats for your table tennis tournaments — free.",
   },
 };
 

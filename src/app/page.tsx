@@ -27,6 +27,13 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
+        {/* Free badge / tagline */}
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-2 text-sm">
+            <span className="px-2 py-1 rounded bg-black text-white font-semibold">Free</span>
+            <span className="text-muted-foreground">Unlimited tournaments, players, and matches.</span>
+          </div>
+        </div>
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card>
