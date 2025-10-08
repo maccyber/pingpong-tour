@@ -82,7 +82,7 @@ export default function DashboardPage() {
         {/* Tournaments List */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-balance">Your Tournaments</h2>
+            <h2 className="text-2xl font-bold text-balance">Tournaments</h2>
           </div>
 
           {tournaments.length === 0 ? (
