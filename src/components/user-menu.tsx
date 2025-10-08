@@ -72,7 +72,6 @@ export default function UserMenu() {
               router.push("/tournament/new")
             }}
           >
-            <Plus className="w-4 h-4 mr-2" />
             New Tournament
           </DropdownMenuItem>
         )}
