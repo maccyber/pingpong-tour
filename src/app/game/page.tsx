@@ -200,9 +200,18 @@ function GamePageInner() {
             <span className="">Best of {bestOf}</span>
           </div>
         </div>
-        {/* Bottom controls: undo */}
+        {/* Bottom controls: serve indicator (mobile) + undo */}
         <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-6 z-20">
-          <div className="pointer-events-auto flex items-center gap-2 bg-card/70 backdrop-blur rounded-md border p-2 shadow-sm">
+          <div className="pointer-events-auto flex items-center gap-3 bg-card/70 backdrop-blur rounded-md border p-2 shadow-sm">
+            {/* Mobile serve indicator: larger and at bottom to avoid overlap */}
+            {serveChosen && (
+              <div className="flex items-center gap-2 md:hidden">
+                <span className="inline-flex items-center gap-2 rounded-full bg-black text-white px-3 py-1.5 text-sm font-medium">
+                  <span className="inline-block size-3.5 rounded-full bg-white" />
+                  Serve: {server === "L" ? leftName : rightName}
+                </span>
+              </div>
+            )}
             <Button
               type="button"
               variant="outline"
@@ -229,9 +238,10 @@ function GamePageInner() {
             onClick={() => addPoint("L")}
           >
             {/* Serve indicator (left) */}
+            {/* Desktop/tablet top-left serve indicator */}
             {serveChosen && server === "L" && (
               <div className="pointer-events-none absolute top-4 left-4 z-10">
-                <div className="flex items-center gap-2">
+                <div className="hidden md:flex items-center gap-2">
                   <div className="size-5 md:size-6 rounded-full bg-black shadow ring-1 ring-border" />
                   <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">Serve</span>
                 </div>
@@ -256,9 +266,10 @@ function GamePageInner() {
             onClick={() => addPoint("R")}
           >
             {/* Serve indicator (right) */}
+            {/* Desktop/tablet top-right serve indicator */}
             {serveChosen && server === "R" && (
               <div className="pointer-events-none absolute top-4 right-4 z-10">
-                <div className="flex items-center gap-2">
+                <div className="hidden md:flex items-center gap-2">
                   <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">Serve</span>
                   <div className="size-5 md:size-6 rounded-full bg-black shadow ring-1 ring-border" />
                 </div>
