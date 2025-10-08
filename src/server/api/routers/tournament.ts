@@ -24,17 +24,22 @@ export const tournamentRouter = router({
       players: t.players.map((p) => ({ id: p.id, name: p.name })),
       matches: t.matches
         .sort((a, b) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
-        .map((m) => ({
-          id: m.id,
-          player1: m.player1,
-          player2: m.player2,
-          score1: m.score1 ?? undefined,
-          score2: m.score2 ?? undefined,
-          winner: m.winner ?? undefined,
-          round: m.round,
-          roundIndex: m.roundIndex,
-          matchIndex: m.matchIndex,
-        })),
+        .map((m) => {
+          const p1IsBye = m.player1 === "BYE"
+          const p2IsBye = m.player2 === "BYE"
+          const derivedWinner = !m.winner && p1IsBye !== p2IsBye ? (p1IsBye ? m.player2 : m.player1) : m.winner || undefined
+          return {
+            id: m.id,
+            player1: m.player1,
+            player2: m.player2,
+            score1: m.score1 ?? undefined,
+            score2: m.score2 ?? undefined,
+            winner: derivedWinner,
+            round: m.round,
+            roundIndex: m.roundIndex,
+            matchIndex: m.matchIndex,
+          }
+        }),
       createdAt: t.createdAt.toISOString(),
     }))
   }),
@@ -61,17 +66,22 @@ export const tournamentRouter = router({
         players: (anyT.players || []).map((p: any) => ({ id: p.id, name: p.name })),
         matches: (anyT.matches || [])
           .sort((a: any, b: any) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
-          .map((m: any) => ({
-            id: m.id,
-            player1: m.player1,
-            player2: m.player2,
-            score1: m.score1 ?? undefined,
-            score2: m.score2 ?? undefined,
-            winner: m.winner ?? undefined,
-            round: m.round,
-            roundIndex: m.roundIndex,
-            matchIndex: m.matchIndex,
-          })),
+          .map((m: any) => {
+            const p1IsBye = m.player1 === "BYE"
+            const p2IsBye = m.player2 === "BYE"
+            const derivedWinner = !m.winner && p1IsBye !== p2IsBye ? (p1IsBye ? m.player2 : m.player1) : m.winner || undefined
+            return {
+              id: m.id,
+              player1: m.player1,
+              player2: m.player2,
+              score1: m.score1 ?? undefined,
+              score2: m.score2 ?? undefined,
+              winner: derivedWinner,
+              round: m.round,
+              roundIndex: m.roundIndex,
+              matchIndex: m.matchIndex,
+            }
+          }),
         createdAt: anyT.createdAt.toISOString(),
       }
     }),
@@ -129,20 +139,29 @@ export const tournamentRouter = router({
 
       // Create matches with optional foreign keys set when names correspond to players
       await ctx.db.$transaction(
-        matches.map((m) =>
-          (ctx.db as any).match.create({
+        matches.map((m) => {
+          // Persist BYE auto-advancement as completed matches
+          const p1IsBye = m.player1 === "BYE"
+          const p2IsBye = m.player2 === "BYE"
+          const hasExactlyOneBye = (p1IsBye && !p2IsBye) || (!p1IsBye && p2IsBye)
+          const winnerName = hasExactlyOneBye ? (p1IsBye ? m.player2 : m.player1) : undefined
+          const winnerId = winnerName ? nameToId.get(winnerName) : undefined
+
+          return (ctx.db as any).match.create({
             data: {
               player1: m.player1,
               player2: m.player2,
               player1Id: nameToId.get(m.player1),
               player2Id: nameToId.get(m.player2),
+              winner: winnerName,
+              winnerId,
               round: m.round,
               roundIndex: m.roundIndex,
               matchIndex: m.matchIndex,
               tournamentId: (created as any).id,
             },
-          }),
-        ),
+          })
+        }),
       )
 
       return { id: (created as any).id }

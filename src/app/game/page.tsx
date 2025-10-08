@@ -40,6 +40,7 @@ function GamePageInner() {
   const [leftSets, setLeftSets] = useState(0)
   const [rightSets, setRightSets] = useState(0)
   const [startingServer, setStartingServer] = useState<Side>("L") // alternates each set
+  const [serveChosen, setServeChosen] = useState(false)
   const [history, setHistory] = useState<Snapshot[]>([])
   const [bestOf, setBestOf] = useState<3 | 5 | 7>(initialBestOf)
   const [matchWinner, setMatchWinner] = useState<Side | null>(null)
@@ -74,6 +75,7 @@ function GamePageInner() {
   const setsToWin = Math.ceil(bestOf / 2)
 
   const addPoint = (side: Side) => {
+    if (!serveChosen) return
     if (matchWinner) return
     // save before mutation for undo
     pushSnapshot()
@@ -133,6 +135,37 @@ function GamePageInner() {
   return (
     <div className="min-h-screen bg-background">
       <main className="relative w-full min-h-[calc(100svh-80px)]">
+        {/* Initial serve selection overlay */}
+        {!serveChosen && !matchWinner && (
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-background/80 backdrop-blur">
+            <div className="rounded-xl border bg-card/95 p-6 shadow-lg text-center w-[min(92vw,28rem)]">
+              <div className="text-xl md:text-2xl font-bold mb-2">Who won the serve?</div>
+              <div className="text-sm text-muted-foreground mb-4">Choose the initial server to start the match</div>
+              <div className="grid grid-cols-2 gap-3">
+                <Button
+                  className="w-full"
+                  onClick={() => {
+                    setStartingServer("L")
+                    setServeChosen(true)
+                  }}
+                >
+                  {leftName}
+                </Button>
+                <Button
+                  variant="secondary"
+                  className="w-full"
+                  onClick={() => {
+                    setStartingServer("R")
+                    setServeChosen(true)
+                  }}
+                >
+                  {rightName}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Match winner overlay */}
         {matchWinner && (
           <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
@@ -167,42 +200,9 @@ function GamePageInner() {
             <span className="">Best of {bestOf}</span>
           </div>
         </div>
-        {/* Bottom controls: serve toggle + undo */}
+        {/* Bottom controls: undo */}
         <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-6 z-20">
           <div className="pointer-events-auto flex items-center gap-2 bg-card/70 backdrop-blur rounded-md border p-2 shadow-sm">
-            <div className="flex items-center gap-1">
-              <span className="text-xs px-2 text-muted-foreground">Serve</span>
-              <Button
-                type="button"
-                size="sm"
-                variant={startingServer === "L" ? "default" : "outline"}
-                onClick={() => {
-                  // snapshot before changing serve
-                  setHistory((h) => [
-                    ...h,
-                    { leftScore, rightScore, leftSets, rightSets, startingServer, matchWinner },
-                  ])
-                  setStartingServer("L")
-                }}
-              >
-                Left
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={startingServer === "R" ? "default" : "outline"}
-                onClick={() => {
-                  setHistory((h) => [
-                    ...h,
-                    { leftScore, rightScore, leftSets, rightSets, startingServer, matchWinner },
-                  ])
-                  setStartingServer("R")
-                }}
-              >
-                Right
-              </Button>
-            </div>
-            <div className="w-px h-6 bg-border mx-1" />
             <Button
               type="button"
               variant="outline"
@@ -229,7 +229,7 @@ function GamePageInner() {
             onClick={() => addPoint("L")}
           >
             {/* Serve indicator (left) */}
-            {server === "L" && (
+            {serveChosen && server === "L" && (
               <div className="pointer-events-none absolute top-4 left-4 z-10">
                 <div className="flex items-center gap-2">
                   <div className="size-5 md:size-6 rounded-full bg-black shadow ring-1 ring-border" />
@@ -256,7 +256,7 @@ function GamePageInner() {
             onClick={() => addPoint("R")}
           >
             {/* Serve indicator (right) */}
-            {server === "R" && (
+            {serveChosen && server === "R" && (
               <div className="pointer-events-none absolute top-4 right-4 z-10">
                 <div className="flex items-center gap-2">
                   <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">Serve</span>
