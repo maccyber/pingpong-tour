@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -17,6 +17,14 @@ type Snapshot = {
 }
 
 export default function GamePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <GamePageInner />
+    </Suspense>
+  )
+}
+
+function GamePageInner() {
   const params = useSearchParams()
   const router = useRouter()
   const leftName = (params.get("left") || "Left").toString()
