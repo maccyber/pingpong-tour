@@ -102,7 +102,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
                     </div>
 
                     {match.winner && (
-                      <Badge className="mt-3 w-full justify-center bg-success">Winner: {match.winner}</Badge>
+                      <Badge className="mt-3 w-full justify-center bg-black text-white">Winner: {match.winner}</Badge>
                     )}
 
                     {!match.winner &&

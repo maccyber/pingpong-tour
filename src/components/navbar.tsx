@@ -52,6 +52,9 @@ export default function Navbar() {
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <Link href="/tournaments" className="hidden sm:inline-block">
+            <Button variant="outline">Tournaments</Button>
+          </Link>
           <Link href="/game" className="hidden sm:inline-block">
             <Button variant="outline">Game</Button>
           </Link>

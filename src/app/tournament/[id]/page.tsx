@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ArrowLeft, Trophy, Users, Trash } from "lucide-react"
+import { ArrowLeft, Trophy, Users, Trash, Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -29,6 +29,7 @@ export default function TournamentPage() {
     onError: (err) => alert(err.message || "Failed to delete tournament"),
   })
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     if (tournamentId === "new") {
@@ -103,6 +104,23 @@ export default function TournamentPage() {
           </div>
 
           <div className="flex gap-1.5 sm:gap-2 items-center">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.href)
+                  setCopied(true)
+                  setTimeout(() => setCopied(false), 1500)
+                } catch (e) {
+                  alert("Failed to copy link")
+                }
+              }}
+            >
+              <Copy className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">{copied ? "Copied" : "Copy Link"}</span>
+            </Button>
+
             {tournament.canEdit && (
               <Button variant="destructive" size="sm" onClick={() => {
                 if (confirm("Delete this tournament? This cannot be undone.")) {
@@ -113,7 +131,6 @@ export default function TournamentPage() {
                 <span className="hidden sm:inline">Delete</span>
               </Button>
             )}
-            {null}
           </div>
         </div>
 
