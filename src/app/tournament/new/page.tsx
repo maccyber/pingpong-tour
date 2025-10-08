@@ -29,7 +29,7 @@ export default function NewTournamentPage() {
     },
   })
   const [tournamentName, setTournamentName] = useState("")
-  const [tournamentDate, setTournamentDate] = useState("")
+  const [tournamentDate, setTournamentDate] = useState(() => new Date().toISOString().slice(0, 10))
   const [tournamentType, setTournamentType] = useState<"single" | "double">("single")
   const [bestOf, setBestOf] = useState<3 | 5 | 7>(5)
   const [players, setPlayers] = useState<string[]>([])
@@ -135,26 +135,30 @@ export default function NewTournamentPage() {
                   <button
                     type="button"
                     onClick={() => setTournamentType("single")}
-                    className={`flex-1 p-4 rounded-lg border-2 transition-all ${
+                    className={`flex-1 p-4 rounded-lg border-2 transition-all cursor-pointer ${
                       tournamentType === "single"
                         ? "border-black bg-black text-white"
                         : "border-border hover:border-primary/50"
                     }`}
                   >
                     <div className="font-semibold mb-1">Single Elimination</div>
-                    <div className="text-sm text-muted-foreground">One loss and you're out</div>
+                    <div className={`text-sm ${tournamentType === "single" ? "text-white/80" : "text-foreground/80"}`}>
+                      One loss and you're out
+                    </div>
                   </button>
                   <button
                     type="button"
                     onClick={() => setTournamentType("double")}
-                    className={`flex-1 p-4 rounded-lg border-2 transition-all ${
+                    className={`flex-1 p-4 rounded-lg border-2 transition-all cursor-pointer ${
                       tournamentType === "double"
                         ? "border-black bg-black text-white"
                         : "border-border hover:border-primary/50"
                     }`}
                   >
                     <div className="font-semibold mb-1">Double Elimination</div>
-                    <div className="text-sm text-muted-foreground">Two losses to be eliminated</div>
+                    <div className={`text-sm ${tournamentType === "double" ? "text-white/80" : "text-foreground/80"}`}>
+                      Two losses to be eliminated
+                    </div>
                   </button>
                 </div>
               </div>
