@@ -1,0 +1,119 @@
+"use client"
+
+import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import type { Match } from "@/lib/types"
+
+interface BracketViewProps {
+  matches: Match[]
+  onMatchClick: (match: Match) => void
+}
+
+export default function BracketView({ matches, onMatchClick }: BracketViewProps) {
+  const rounds = matches.reduce(
+    (acc, match) => {
+      const existingRound = acc.find((r) => r.name === match.round)
+      if (existingRound) {
+        existingRound.matches.push(match)
+      } else {
+        acc.push({ name: match.round, matches: [match] })
+      }
+      return acc
+    },
+    [] as { name: string; matches: Match[] }[],
+  )
+
+  if (matches.length === 0) {
+    return (
+      <Card>
+        <CardContent className="py-16">
+          <div className="text-center">
+            <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
+              <span className="text-3xl">🏓</span>
+            </div>
+            <h3 className="text-lg font-semibold mb-2">No Matches Yet</h3>
+            <p className="text-sm text-muted-foreground">Matches will appear here once the tournament begins</p>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <div className="overflow-x-auto pb-4">
+      <div className="inline-flex gap-8 min-w-full">
+        {rounds.map((round, roundIndex) => (
+          <div key={roundIndex} className="flex flex-col gap-4" style={{ minWidth: "280px" }}>
+            <h3 className="text-lg font-bold text-center mb-2">{round.name}</h3>
+            <div className="flex flex-col justify-around gap-4" style={{ minHeight: "600px" }}>
+              {round.matches.map((match) => (
+                <Card
+                  key={match.id}
+                  className={`${
+                    match.player1 !== "TBD" &&
+                    match.player2 !== "TBD" &&
+                    match.player1 !== "BYE" &&
+                    match.player2 !== "BYE"
+                      ? "cursor-pointer hover:shadow-lg"
+                      : "opacity-60"
+                  } transition-shadow`}
+                  onClick={() => {
+                    if (
+                      match.player1 !== "TBD" &&
+                      match.player2 !== "TBD" &&
+                      match.player1 !== "BYE" &&
+                      match.player2 !== "BYE"
+                    ) {
+                      onMatchClick(match)
+                    }
+                  }}
+                >
+                  <CardContent className="p-4">
+                    <div className="space-y-2">
+                      {/* Player 1 */}
+                      <div
+                        className={`flex items-center justify-between p-2 rounded ${
+                          match.winner === match.player1 ? "bg-primary/10 border border-primary" : "bg-accent"
+                        }`}
+                      >
+                        <span className="font-medium text-sm">{match.player1}</span>
+                        {match.score1 !== undefined && <span className="text-lg font-bold">{match.score1}</span>}
+                      </div>
+
+                      {/* VS Divider */}
+                      <div className="text-center text-xs text-muted-foreground">vs</div>
+
+                      {/* Player 2 */}
+                      <div
+                        className={`flex items-center justify-between p-2 rounded ${
+                          match.winner === match.player2 ? "bg-primary/10 border border-primary" : "bg-accent"
+                        }`}
+                      >
+                        <span className="font-medium text-sm">{match.player2}</span>
+                        {match.score2 !== undefined && <span className="text-lg font-bold">{match.score2}</span>}
+                      </div>
+                    </div>
+
+                    {match.winner && (
+                      <Badge className="mt-3 w-full justify-center bg-success">Winner: {match.winner}</Badge>
+                    )}
+
+                    {!match.winner &&
+                      match.player1 !== "TBD" &&
+                      match.player2 !== "TBD" &&
+                      match.player1 !== "BYE" &&
+                      match.player2 !== "BYE" && (
+                        <Badge variant="outline" className="mt-3 w-full justify-center">
+                          Upcoming
+                        </Badge>
+                      )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

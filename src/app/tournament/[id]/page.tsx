@@ -1,0 +1,177 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { ArrowLeft, Download, Settings, Trophy, Users } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import Link from "next/link"
+import BracketView from "@/components/bracket-view"
+import StandingsTable from "@/components/standings-table"
+import MatchModal from "@/components/match-modal"
+import { getTournamentById } from "@/lib/tournament-utils"
+import type { Tournament, Match } from "@/lib/types"
+import { useParams, useRouter } from "next/navigation"
+
+export default function TournamentPage() {
+  const params = useParams()
+  const router = useRouter()
+  const tournamentId = params.id as string
+
+  const [tournament, setTournament] = useState<Tournament | null>(null)
+  const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
+
+  useEffect(() => {
+    if (tournamentId === "new") {
+      router.replace("/tournament/new")
+      return
+    }
+
+    const loadedTournament = getTournamentById(tournamentId)
+    setTournament(loadedTournament)
+  }, [tournamentId, router])
+
+  const handleMatchUpdate = () => {
+    const loadedTournament = getTournamentById(tournamentId)
+    setTournament(loadedTournament)
+    setSelectedMatch(null)
+  }
+
+  if (tournamentId === "new") {
+    return null
+  }
+
+  if (!tournament) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold mb-2">Tournament not found</h2>
+          <p className="text-muted-foreground mb-4">This tournament doesn't exist or has been deleted.</p>
+          <Link href="/">
+            <Button>Back to Dashboard</Button>
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  const matchesCompleted = tournament.matches.filter((m) => m.winner).length
+  const matchesTotal = tournament.matches.length
+  const currentRound = tournament.matches.find((m) => !m.winner)?.round || "Completed"
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b bg-card">
+        <div className="container mx-auto px-4 py-4">
+          <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Dashboard
+          </Link>
+
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-4">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
+                <Badge className="bg-primary capitalize">{tournament.status.replace("-", " ")}</Badge>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {tournament.type === "single" ? "Single" : "Double"} Elimination • {tournament.date}
+              </p>
+            </div>
+
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm">
+                <Settings className="w-4 h-4 mr-2" />
+                Settings
+              </Button>
+              <Button variant="outline" size="sm">
+                <Download className="w-4 h-4 mr-2" />
+                Export
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Stats Bar */}
+      <div className="border-b bg-card">
+        <div className="container mx-auto px-4 py-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <Users className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Players</p>
+                <p className="text-lg font-bold">{tournament.players.length}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center">
+                <Trophy className="w-5 h-5 text-secondary" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Matches</p>
+                <p className="text-lg font-bold">
+                  {matchesCompleted}/{matchesTotal}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
+                <span className="text-lg font-bold">🏓</span>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Progress</p>
+                <p className="text-lg font-bold">
+                  {matchesTotal > 0 ? Math.round((matchesCompleted / matchesTotal) * 100) : 0}%
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
+                <Trophy className="w-5 h-5 text-success" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Round</p>
+                <p className="text-lg font-bold">{currentRound}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8">
+        <Tabs defaultValue="bracket" className="w-full">
+          <TabsList className="mb-6">
+            <TabsTrigger value="bracket">Bracket</TabsTrigger>
+            <TabsTrigger value="standings">Standings</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="bracket">
+            <BracketView matches={tournament.matches} onMatchClick={setSelectedMatch} />
+          </TabsContent>
+
+          <TabsContent value="standings">
+            <StandingsTable players={tournament.players} matches={tournament.matches} />
+          </TabsContent>
+        </Tabs>
+      </main>
+
+      {/* Match Modal */}
+      {selectedMatch && (
+        <MatchModal
+          match={selectedMatch}
+          tournamentId={tournamentId}
+          onClose={() => setSelectedMatch(null)}
+          onUpdate={handleMatchUpdate}
+        />
+      )}
+    </div>
+  )
+}
