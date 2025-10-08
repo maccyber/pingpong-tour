@@ -62,10 +62,12 @@ export default function NewTournamentPage() {
       return rankNum && useRanking ? { name, rank: rankNum } : { name }
     })
 
+    const selectedType: "single" | "double" = tournamentType === "double" ? "single" : tournamentType
+
     createTournament.mutate({
       name: tournamentName,
       date: tournamentDate,
-      type: tournamentType,
+      type: selectedType,
       bestOf,
       players: payloadPlayers,
     })
@@ -148,17 +150,17 @@ export default function NewTournamentPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setTournamentType("double")}
-                    className={`flex-1 p-4 rounded-lg border-2 transition-all cursor-pointer ${
+                    disabled
+                    aria-disabled
+                    className={`flex-1 p-4 rounded-lg border-2 transition-all cursor-not-allowed opacity-60 ${
                       tournamentType === "double"
                         ? "border-black bg-black text-white"
-                        : "border-border hover:border-primary/50"
+                        : "border-border"
                     }`}
                   >
                     <div className="font-semibold mb-1">Double Elimination</div>
-                    <div className={`text-sm ${tournamentType === "double" ? "text-white/80" : "text-foreground/80"}`}>
-                      Two losses to be eliminated
-                    </div>
+                    <div className={`text-sm ${tournamentType === "double" ? "text-white/80" : "text-foreground/80"}`}>Two losses to be eliminated</div>
+                    <div className="mt-2 inline-block rounded-full px-2 py-0.5 text-xs bg-muted text-muted-foreground">Coming soon</div>
                   </button>
                 </div>
               </div>
