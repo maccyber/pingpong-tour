@@ -77,6 +77,31 @@ export default function UserMenu() {
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator className="sm:hidden" />
+        <DropdownMenuItem
+          onSelect={(e) => {
+            e.preventDefault()
+            router.push("/rules")
+          }}
+        >
+          Rules
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={(e) => {
+            e.preventDefault()
+            router.push("/tos")
+          }}
+        >
+          Terms of Service
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={(e) => {
+            e.preventDefault()
+            router.push("/privacy")
+          }}
+        >
+          Privacy Policy
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => signOut()}>Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
