@@ -14,15 +14,8 @@ export const tournamentRouter = router({
     })
 
     // Map DB to client shape
-    return tournaments.map((t) => ({
-      id: t.id,
-      name: t.name,
-      date: t.date,
-      type: t.type,
-      status: t.status, // now uses enum values (underscore)
-      bestOf: (t as any).bestOf ?? 5,
-      players: t.players.map((p) => ({ id: p.id, name: p.name })),
-      matches: t.matches
+    return tournaments.map((t) => {
+      const matches = t.matches
         .sort((a, b) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
         .map((m) => {
           const p1IsBye = m.player1 === "BYE"
@@ -39,9 +32,25 @@ export const tournamentRouter = router({
             roundIndex: m.roundIndex,
             matchIndex: m.matchIndex,
           }
-        }),
-      createdAt: t.createdAt.toISOString(),
-    }))
+        })
+
+      const completed = matches.filter((m) => !!m.winner).length
+      const total = matches.length
+      const derivedStatus: "upcoming" | "in_progress" | "completed" =
+        completed === 0 ? "upcoming" : completed === total ? "completed" : "in_progress"
+
+      return {
+        id: t.id,
+        name: t.name,
+        date: t.date,
+        type: t.type,
+        status: derivedStatus,
+        bestOf: (t as any).bestOf ?? 5,
+        players: t.players.map((p) => ({ id: p.id, name: p.name })),
+        matches,
+        createdAt: t.createdAt.toISOString(),
+      }
+    })
   }),
 
   byId: publicProcedure
@@ -55,33 +64,40 @@ export const tournamentRouter = router({
 
       const anyT = t as any
 
+      const matches = (anyT.matches || [])
+        .sort((a: any, b: any) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
+        .map((m: any) => {
+          const p1IsBye = m.player1 === "BYE"
+          const p2IsBye = m.player2 === "BYE"
+          const derivedWinner = !m.winner && p1IsBye !== p2IsBye ? (p1IsBye ? m.player2 : m.player1) : m.winner || undefined
+          return {
+            id: m.id,
+            player1: m.player1,
+            player2: m.player2,
+            score1: m.score1 ?? undefined,
+            score2: m.score2 ?? undefined,
+            winner: derivedWinner,
+            round: m.round,
+            roundIndex: m.roundIndex,
+            matchIndex: m.matchIndex,
+          }
+        })
+
+      const completed = matches.filter((m: any) => !!m.winner).length
+      const total = matches.length
+      const derivedStatus: "upcoming" | "in_progress" | "completed" =
+        completed === 0 ? "upcoming" : completed === total ? "completed" : "in_progress"
+
       return {
         id: anyT.id,
         name: anyT.name,
         date: anyT.date,
         type: anyT.type,
-        status: anyT.status,
+        status: derivedStatus,
         bestOf: anyT.bestOf ?? 5,
         canEdit: ctx.session?.user?.id ? anyT.ownerId === (ctx.session!.user as any).id : false,
         players: (anyT.players || []).map((p: any) => ({ id: p.id, name: p.name })),
-        matches: (anyT.matches || [])
-          .sort((a: any, b: any) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
-          .map((m: any) => {
-            const p1IsBye = m.player1 === "BYE"
-            const p2IsBye = m.player2 === "BYE"
-            const derivedWinner = !m.winner && p1IsBye !== p2IsBye ? (p1IsBye ? m.player2 : m.player1) : m.winner || undefined
-            return {
-              id: m.id,
-              player1: m.player1,
-              player2: m.player2,
-              score1: m.score1 ?? undefined,
-              score2: m.score2 ?? undefined,
-              winner: derivedWinner,
-              round: m.round,
-              roundIndex: m.roundIndex,
-              matchIndex: m.matchIndex,
-            }
-          }),
+        matches,
         createdAt: anyT.createdAt.toISOString(),
       }
     }),
