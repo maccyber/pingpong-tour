@@ -20,6 +20,15 @@ export const metadata: Metadata = {
     template: "%s | PingPongTournament.app",
   },
   description: "PingPongTournament.app – track matches, rankings, and stats for your table tennis tournaments.",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   keywords: [
     "table tennis",
     "ping pong",

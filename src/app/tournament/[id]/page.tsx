@@ -20,7 +20,7 @@ export default function TournamentPage() {
   const tournamentId = params.id as string
 
   const utils = trpc.useUtils()
-  const { data: tournament, refetch } = trpc.tournament.byId.useQuery({ id: tournamentId }, { enabled: tournamentId !== "new" })
+  const { data: tournament, refetch, isLoading } = trpc.tournament.byId.useQuery({ id: tournamentId }, { enabled: tournamentId !== "new" })
   const deleteTournament = trpc.tournament.delete.useMutation({
     onSuccess: async () => {
       await utils.tournament.list.invalidate()
@@ -46,7 +46,11 @@ export default function TournamentPage() {
     return null
   }
 
-  if (!tournament) {
+  if (isLoading) {
+    return null
+  }
+
+  if (tournament === null) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
