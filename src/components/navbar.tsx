@@ -33,6 +33,7 @@ export default function Navbar() {
 
   return (
     <header className="border-b bg-card">
+      {/* Top row: logo/title on left, actions on right */}
       <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex-shrink-0">
@@ -48,33 +49,6 @@ export default function Navbar() {
               <div className="hidden lg:block text-xl font-bold truncate">PingPongTournament</div>
               <div className="hidden lg:block text-xs text-muted-foreground">Table Tennis Tournament Manager</div>
             </Link>
-            {segments.length > 0 && (
-              <nav className="hidden sm:flex flex-wrap items-center gap-2 min-w-0 text-sm text-muted-foreground mt-1">
-                {/* Always start breadcrumb with Home */}
-                <div className="flex items-center gap-2 min-w-0">
-                  <Link href="/" className="hover:text-foreground truncate">
-                    Home
-                  </Link>
-                </div>
-                {segments.map((seg, i) => {
-                  const href = "/" + segments.slice(0, i + 1).join("/")
-                  const isLast = i === segments.length - 1
-                  const label = labelFor(seg, i)
-                  return (
-                    <div key={href} className="flex items-center gap-2 min-w-0">
-                      <ChevronRight className="w-4 h-4" aria-hidden />
-                      {isLast ? (
-                        <span className="truncate text-foreground/80">{label}</span>
-                      ) : (
-                        <Link href={href} className="hover:text-foreground truncate">
-                          {label}
-                        </Link>
-                      )}
-                    </div>
-                  )
-                })}
-              </nav>
-            )}
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -95,6 +69,37 @@ export default function Navbar() {
           <UserMenu />
         </div>
       </div>
+
+      {/* Second row: breadcrumbs under the action buttons */}
+      {segments.length > 0 && (
+        <div className="container mx-auto px-4 pb-4">
+          <nav className="flex flex-wrap items-center gap-2 min-w-0 text-sm text-muted-foreground">
+            {/* Always start breadcrumb with Home */}
+            <div className="flex items-center gap-2 min-w-0">
+              <Link href="/" className="hover:text-foreground truncate">
+                Home
+              </Link>
+            </div>
+            {segments.map((seg, i) => {
+              const href = "/" + segments.slice(0, i + 1).join("/")
+              const isLast = i === segments.length - 1
+              const label = labelFor(seg, i)
+              return (
+                <div key={href} className="flex items-center gap-2 min-w-0">
+                  <ChevronRight className="w-4 h-4" aria-hidden />
+                  {isLast ? (
+                    <span className="truncate text-foreground/80">{label}</span>
+                  ) : (
+                    <Link href={href} className="hover:text-foreground truncate">
+                      {label}
+                    </Link>
+                  )}
+                </div>
+              )
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   )
 }
