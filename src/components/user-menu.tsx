@@ -54,7 +54,14 @@ export default function UserMenu() {
         <DropdownMenuLabel className="max-w-[220px] truncate">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          className="sm:hidden"
+          onSelect={(e) => {
+            e.preventDefault()
+            router.push("/tournaments")
+          }}
+        >
+          Tournaments
+        </DropdownMenuItem>
+        <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
             router.push("/game")
