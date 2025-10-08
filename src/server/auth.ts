@@ -1,5 +1,6 @@
 import NextAuth from "next-auth"
 import Discord from "next-auth/providers/discord"
+import Google from "next-auth/providers/google"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { db } from "@/server/db"
 
@@ -16,6 +17,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Discord({
       clientId: process.env.DISCORD_ID || "",
       clientSecret: process.env.DISCORD_SECRET || "",
+      allowDangerousEmailAccountLinking: true,
+    }),
+    Google({
+      clientId: process.env.GOOGLE_AUTH_ID || "",
+      clientSecret: process.env.GOOGLE_AUTH_SECRET || "",
       allowDangerousEmailAccountLinking: true,
     }),
   ],

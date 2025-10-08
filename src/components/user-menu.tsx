@@ -24,7 +24,7 @@ export default function UserMenu() {
 
   if (!session) {
     return (
-      <Button variant="outline" size="sm" onClick={() => signIn("discord")}>Sign in</Button>
+      <Button variant="outline" size="sm" onClick={() => signIn()}>Sign in</Button>
     )
   }
 
