@@ -64,6 +64,10 @@ export default function TournamentPage() {
     )
   }
 
+  if (typeof tournament === "undefined") {
+    return null
+  }
+
   const matchesCompleted = tournament.matches.filter((m: Match) => m.winner).length
   const matchesTotal = tournament.matches.length
   const currentRound = tournament.matches.find((m: Match) => !m.winner)?.round || "Completed"
