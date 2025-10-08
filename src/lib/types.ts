@@ -21,6 +21,7 @@ export interface Tournament {
   date: string
   type: "single" | "double"
   status: "upcoming" | "in_progress" | "completed"
+  bestOf?: number
   players: Player[]
   matches: Match[]
   createdAt: string

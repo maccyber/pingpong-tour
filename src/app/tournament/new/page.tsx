@@ -31,7 +31,10 @@ export default function NewTournamentPage() {
   const [tournamentName, setTournamentName] = useState("")
   const [tournamentDate, setTournamentDate] = useState("")
   const [tournamentType, setTournamentType] = useState<"single" | "double">("single")
+  const [bestOf, setBestOf] = useState<3 | 5 | 7>(5)
   const [players, setPlayers] = useState<string[]>([])
+  const [useRanking, setUseRanking] = useState(false)
+  const [ranks, setRanks] = useState<Record<string, string>>({})
   const [newPlayerName, setNewPlayerName] = useState("")
 
   const addPlayer = () => {
@@ -43,16 +46,28 @@ export default function NewTournamentPage() {
 
   const removePlayer = (playerToRemove: string) => {
     setPlayers(players.filter((player) => player !== playerToRemove))
+    setRanks((prev) => {
+      const next = { ...prev }
+      delete next[playerToRemove]
+      return next
+    })
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
+    const payloadPlayers = players.map((name) => {
+      const rankStr = ranks[name]
+      const rankNum = rankStr ? Number(rankStr) : undefined
+      return rankNum && useRanking ? { name, rank: rankNum } : { name }
+    })
+
     createTournament.mutate({
       name: tournamentName,
       date: tournamentDate,
       type: tournamentType,
-      players,
+      bestOf,
+      players: payloadPlayers,
     })
   }
 
@@ -122,7 +137,7 @@ export default function NewTournamentPage() {
                     onClick={() => setTournamentType("single")}
                     className={`flex-1 p-4 rounded-lg border-2 transition-all ${
                       tournamentType === "single"
-                        ? "border-primary bg-primary/5"
+                        ? "border-black bg-black text-white"
                         : "border-border hover:border-primary/50"
                     }`}
                   >
@@ -134,13 +149,31 @@ export default function NewTournamentPage() {
                     onClick={() => setTournamentType("double")}
                     className={`flex-1 p-4 rounded-lg border-2 transition-all ${
                       tournamentType === "double"
-                        ? "border-primary bg-primary/5"
+                        ? "border-black bg-black text-white"
                         : "border-border hover:border-primary/50"
                     }`}
                   >
                     <div className="font-semibold mb-1">Double Elimination</div>
                     <div className="text-sm text-muted-foreground">Two losses to be eliminated</div>
                   </button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Match Format</Label>
+                <div className="flex gap-2">
+                  {[3, 5, 7].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setBestOf(n as 3 | 5 | 7)}
+                      className={`px-4 py-2 rounded-lg border-2 transition-all ${
+                        bestOf === n ? "border-black bg-black text-white" : "border-border hover:border-primary/50"
+                      }`}
+                    >
+                      Best of {n}
+                    </button>
+                  ))}
                 </div>
               </div>
             </CardContent>
@@ -186,6 +219,41 @@ export default function NewTournamentPage() {
                         </button>
                       </Badge>
                     ))}
+                  </div>
+
+                  {/* Optional ranking */}
+                  <div className="mt-4 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <input
+                        id="useRanking"
+                        type="checkbox"
+                        checked={useRanking}
+                        onChange={(e) => setUseRanking(e.target.checked)}
+                      />
+                      <Label htmlFor="useRanking">Use ranking to seed (lowest seeds play each other)</Label>
+                    </div>
+                    {useRanking && (
+                      <div className="space-y-3">
+                        {players.map((p) => (
+                          <div key={p} className="space-y-1">
+                            <div className="font-medium truncate" title={p}>{p}</div>
+                            <div className="w-40">
+                              <Label htmlFor={`rank-${p}`} className="text-xs">Seed number (1 = best)</Label>
+                              <Input
+                                id={`rank-${p}`}
+                                type="number"
+                                min={1}
+                                placeholder="e.g. 12"
+                                value={ranks[p] ?? ""}
+                                onChange={(e) =>
+                                  setRanks((prev) => ({ ...prev, [p]: e.target.value }))
+                                }
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

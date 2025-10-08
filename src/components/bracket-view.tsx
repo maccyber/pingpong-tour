@@ -3,13 +3,17 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { Match } from "@/lib/types"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 interface BracketViewProps {
   matches: Match[]
   onMatchClick: (match: Match) => void
+  bestOf?: number
+  tournamentId?: string
 }
 
-export default function BracketView({ matches, onMatchClick }: BracketViewProps) {
+export default function BracketView({ matches, onMatchClick, bestOf = 5, tournamentId }: BracketViewProps) {
   const rounds = matches.reduce(
     (acc, match) => {
       const existingRound = acc.find((r) => r.name === match.round)
@@ -109,6 +113,22 @@ export default function BracketView({ matches, onMatchClick }: BracketViewProps)
                         <Badge variant="outline" className="mt-3 w-full justify-center">
                           Upcoming
                         </Badge>
+                      )}
+
+                    {/* Start Game link (only if not already played) */}
+                    {!match.winner &&
+                      match.player1 !== "TBD" &&
+                      match.player2 !== "TBD" &&
+                      match.player1 !== "BYE" &&
+                      match.player2 !== "BYE" && (
+                        <div className="mt-3 flex justify-center">
+                          <Link
+                            href={`/game?left=${encodeURIComponent(match.player1)}&right=${encodeURIComponent(match.player2)}&bestOf=${bestOf}${tournamentId ? `&tournamentId=${encodeURIComponent(tournamentId)}&matchId=${encodeURIComponent(match.id)}` : ""}`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <Button size="sm" variant="outline">Start Game</Button>
+                          </Link>
+                        </div>
                       )}
                   </CardContent>
                 </Card>

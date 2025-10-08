@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ArrowLeft, Download, Settings, Trophy, Users, Trash } from "lucide-react"
+import { ArrowLeft, Trophy, Users, Trash } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -87,9 +87,9 @@ export default function TournamentPage() {
               <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
               <Badge className="bg-primary capitalize">{tournament.status.replace(/[-_]/g, " ")}</Badge>
             </div>
-            <p className="text-sm text-muted-foreground">
-              {tournament.type === "single" ? "Single" : "Double"} Elimination • {tournament.date}
-            </p>
+              <p className="text-sm text-muted-foreground">
+                {tournament.type === "single" ? "Single" : "Double"} Elimination • Best of {tournament.bestOf ?? 5} • {tournament.date}
+              </p>
           </div>
 
           <div className="flex gap-1.5 sm:gap-2 items-center">
@@ -103,10 +103,7 @@ export default function TournamentPage() {
                 <span className="hidden sm:inline">Delete</span>
               </Button>
             )}
-            <Button variant="outline" size="sm" aria-label="Export">
-              <Download className="w-4 h-4 sm:mr-2" />
-              <span className="hidden sm:inline">Export</span>
-            </Button>
+            {null}
           </div>
         </div>
 
@@ -168,7 +165,12 @@ export default function TournamentPage() {
           </TabsList>
 
           <TabsContent value="bracket">
-            <BracketView matches={tournament.matches} onMatchClick={tournament.canEdit ? setSelectedMatch : () => {}} />
+            <BracketView
+              matches={tournament.matches}
+              onMatchClick={tournament.canEdit ? setSelectedMatch : () => {}}
+              bestOf={(tournament as any).bestOf ?? 5}
+              tournamentId={tournamentId}
+            />
           </TabsContent>
 
           <TabsContent value="standings">
@@ -182,6 +184,7 @@ export default function TournamentPage() {
         <MatchModal
           match={selectedMatch}
           tournamentId={tournamentId}
+          tournamentBestOf={(tournament as any).bestOf}
           onClose={() => setSelectedMatch(null)}
           onUpdate={handleMatchUpdate}
         />

@@ -20,6 +20,7 @@ export const tournamentRouter = router({
       date: t.date,
       type: t.type,
       status: t.status, // now uses enum values (underscore)
+      bestOf: (t as any).bestOf ?? 5,
       players: t.players.map((p) => ({ id: p.id, name: p.name })),
       matches: t.matches
         .sort((a, b) => (a.roundIndex - b.roundIndex) || (a.matchIndex - b.matchIndex))
@@ -55,6 +56,7 @@ export const tournamentRouter = router({
         date: anyT.date,
         type: anyT.type,
         status: anyT.status,
+        bestOf: anyT.bestOf ?? 5,
         canEdit: ctx.session?.user?.id ? anyT.ownerId === (ctx.session!.user as any).id : false,
         players: (anyT.players || []).map((p: any) => ({ id: p.id, name: p.name })),
         matches: (anyT.matches || [])
@@ -80,13 +82,34 @@ export const tournamentRouter = router({
         name: z.string().min(1),
         date: z.string().min(1),
         type: TournamentTypeEnum,
-        players: z.array(z.string().min(1)).min(2),
+        bestOf: z
+          .number()
+          .int()
+          .refine((n) => [3, 5, 7].includes(n), { message: "bestOf must be 3, 5, or 7" }),
+        // Optional ranking per player: if any player has a rank, we seed lowest-vs-lowest
+        players: z
+          .array(
+            z.object({
+              name: z.string().min(1),
+              rank: z.number().int().min(1).optional(), // 1 is best seed
+            }),
+          )
+          .min(2),
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      // We still generate bracket using names to preserve UI behavior
-      const tempPlayers: Player[] = input.players.map((name, index) => ({ id: `player-${index}`, name }))
-      const matches = generateSingleEliminationBracket(tempPlayers)
+      // Generate bracket using names; seed based on optional rankings
+      const tempPlayers: Player[] = input.players.map((p, index) => ({ id: `player-${index}`, name: p.name }))
+      const rankings: Record<string, number> = Object.fromEntries(
+        input.players
+          .filter((p) => typeof p.rank === "number")
+          .map((p) => [p.name, p.rank as number]),
+      )
+      const anyRanked = Object.keys(rankings).length > 0
+      const matches = generateSingleEliminationBracket(tempPlayers, {
+        seeding: anyRanked ? "lowest-vs-lowest" : "random",
+        rankings,
+      })
 
       // Create tournament with players, then map names -> actual DB ids
       const created = await (ctx.db as any).tournament.create({
@@ -95,8 +118,9 @@ export const tournamentRouter = router({
           date: input.date,
           type: input.type,
           status: "upcoming",
+          bestOf: input.bestOf,
           ownerId: (ctx.session!.user as any).id as string,
-          players: { create: input.players.map((name) => ({ name })) },
+          players: { create: input.players.map((p) => ({ name: p.name })) },
         },
         include: { players: true },
       })

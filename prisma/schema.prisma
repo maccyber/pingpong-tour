@@ -24,6 +24,7 @@ model Tournament {
   date      String
   type      TournamentType
   status    TournamentStatus  @default(upcoming)
+  bestOf    Int               @default(5)
   createdAt DateTime          @default(now())
   ownerId   String
 

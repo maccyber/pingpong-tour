@@ -8,21 +8,24 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import type { Match } from "@/lib/types"
 import { trpc } from "@/trpc/client"
+import { useRouter } from "next/navigation"
 
 interface MatchModalProps {
   match: Match
   tournamentId: string
+  tournamentBestOf?: number
   onClose: () => void
   onUpdate: () => void
 }
 
-export default function MatchModal({ match, tournamentId, onClose, onUpdate }: MatchModalProps) {
+export default function MatchModal({ match, tournamentId, tournamentBestOf, onClose, onUpdate }: MatchModalProps) {
   const [score1, setScore1] = useState(match.score1?.toString() || "")
   const [score2, setScore2] = useState(match.score2?.toString() || "")
   const updateMatch = trpc.tournament.updateMatch.useMutation({
     onSuccess: () => onUpdate(),
     onError: (err) => alert(err.message || "Not allowed"),
   })
+  const router = useRouter()
 
   const handleSave = () => {
     const s1 = Number.parseInt(score1) || 0
@@ -101,7 +104,24 @@ export default function MatchModal({ match, tournamentId, onClose, onUpdate }: M
           )}
 
           {/* Actions */}
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
+            {!match.winner && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  const params = new URLSearchParams()
+                  params.set("left", match.player1)
+                  params.set("right", match.player2)
+                  if (tournamentBestOf) params.set("bestOf", String(tournamentBestOf))
+                  params.set("tournamentId", tournamentId)
+                  params.set("matchId", match.id)
+                  router.push(`/game?${params.toString()}`)
+                }}
+              >
+                Start Game
+              </Button>
+            )}
             <Button onClick={handleSave} className="flex-1 bg-primary hover:bg-primary/90" disabled={updateMatch.isPending}>
               {updateMatch.isPending ? "Saving..." : "Save Score"}
             </Button>

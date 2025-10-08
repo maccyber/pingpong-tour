@@ -72,6 +72,9 @@ export default function Navbar() {
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <Link href="/game" className="hidden sm:inline-block">
+            <Button variant="outline">Game</Button>
+          </Link>
           {session && (
             <Link href="/tournament/new" className="hidden sm:inline-block">
               <Button aria-label="New Tournament" className="bg-primary hover:bg-primary/90">

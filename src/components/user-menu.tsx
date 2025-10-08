@@ -53,6 +53,16 @@ export default function UserMenu() {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel className="max-w-[220px] truncate">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="sm:hidden"
+          onSelect={(e) => {
+            e.preventDefault()
+            router.push("/game")
+          }}
+        >
+          Game
+        </DropdownMenuItem>
+        <DropdownMenuSeparator className="sm:hidden" />
         {/* Small screens: expose Create action inside the menu */}
         {session && (
           <DropdownMenuItem
