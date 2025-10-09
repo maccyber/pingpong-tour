@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Calendar, Trophy, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Skeleton } from "@/components/ui/skeleton"
 
 type StatusFilter = "all" | Tournament["status"]
 type TypeFilter = "all" | Tournament["type"]
@@ -17,7 +18,7 @@ type TypeFilter = "all" | Tournament["type"]
 export default function TournamentsPage() {
   const t = useTranslations('TournamentsPage')
   const tc = useTranslations('Common')
-  const { data } = trpc.tournament.list.useQuery()
+  const { data, isLoading } = trpc.tournament.list.useQuery()
   const tournaments: Tournament[] = Array.isArray(data) ? data : []
 
   const [query, setQuery] = useState("")
@@ -81,7 +82,25 @@ export default function TournamentsPage() {
         </div>
 
         {/* Results */}
-        {filtered.length === 0 ? (
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Card key={i}>
+                <CardContent className="pt-6 space-y-4">
+                  <div className="flex items-start justify-between mb-2">
+                    <Skeleton className="h-5 w-24" />
+                    <Skeleton className="h-5 w-5 rounded-full" />
+                  </div>
+                  <Skeleton className="h-5 w-3/4" />
+                  <div className="space-y-2">
+                    <Skeleton className="h-4 w-1/2" />
+                    <Skeleton className="h-4 w-2/3" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
           <Card className="border-dashed border-2">
             <CardContent className="text-center py-16">
               <div className="w-20 h-20 rounded-full bg-accent mx-auto mb-6 flex items-center justify-center">

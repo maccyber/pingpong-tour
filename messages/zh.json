@@ -145,6 +145,8 @@
     "bestOf": "三局两胜制（{n}）",
     "serve": "发球",
     "serveColon": "发球：",
+    "left": "左侧",
+    "right": "右侧",
     "undo": "撤销",
     "addLeft": "左方加分",
     "addRight": "右方加分"

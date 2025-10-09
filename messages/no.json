@@ -145,6 +145,8 @@
     "bestOf": "Best av {n}",
     "serve": "Serve",
     "serveColon": "Serve:",
+    "left": "Venstre",
+    "right": "Høyre",
     "undo": "Angre",
     "addLeft": "Legg til poeng til venstre",
     "addRight": "Legg til poeng til høyre"

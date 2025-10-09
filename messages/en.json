@@ -147,6 +147,8 @@
     "bestOf": "Best of {n}",
     "serve": "Serve",
     "serveColon": "Serve:",
+    "left": "Left",
+    "right": "Right",
     "undo": "Undo",
     "addLeft": "Add point to left",
     "addRight": "Add point to right"

@@ -12,12 +12,13 @@ import { useLocale } from "next-intl"
 import type { Tournament } from "@/lib/types"
 import { trpc } from "@/trpc/client"
 import { useTranslations } from "next-intl"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export default function DashboardPage() {
   const t = useTranslations()
   const locale = useLocale()
   const { data: session } = useSession()
-  const { data } = trpc.tournament.list.useQuery()
+  const { data, isLoading } = trpc.tournament.list.useQuery()
   const tournaments: Tournament[] = Array.isArray(data) ? data : []
 
   const { activeTournaments, totalPlayers, matchesPlayed } = useMemo(() => {
@@ -40,47 +41,37 @@ export default function DashboardPage() {
         </div>
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.active")}</p>
-                  <p className="text-3xl font-bold text-primary">{activeTournaments}</p>
+          {[{
+            label: t("Dashboard.active"),
+            value: activeTournaments,
+            icon: <Trophy className="w-6 h-6 text-primary" />, bg: "bg-primary/10", valueClass: "text-primary"
+          },{
+            label: t("Dashboard.totalPlayers"),
+            value: totalPlayers,
+            icon: <Users className="w-6 h-6 text-secondary" />, bg: "bg-secondary/10", valueClass: "text-foreground"
+          },{
+            label: t("Dashboard.matchesPlayed"),
+            value: matchesPlayed,
+            icon: <Calendar className="w-6 h-6 text-foreground" />, bg: "bg-accent", valueClass: ""
+          }].map((card, idx) => (
+            <Card key={idx}>
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{card.label}</p>
+                    {isLoading ? (
+                      <Skeleton className="mt-2 h-8 w-24" />
+                    ) : (
+                      <p className={"text-3xl font-bold " + card.valueClass}>{card.value}</p>
+                    )}
+                  </div>
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${card.bg}`}>
+                    {card.icon}
+                  </div>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Trophy className="w-6 h-6 text-primary" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.totalPlayers")}</p>
-                  <p className="text-3xl font-bold text-foreground">{totalPlayers}</p>
-                </div>
-                <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-secondary" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.matchesPlayed")}</p>
-                  <p className="text-3xl font-bold">{matchesPlayed}</p>
-                </div>
-                <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
-                  <Calendar className="w-6 h-6 text-foreground" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          ))}
         </div>
 
         {/* Tournaments List */}
@@ -89,7 +80,25 @@ export default function DashboardPage() {
             <h2 className="text-2xl font-bold text-balance">{t("Dashboard.tournaments")}</h2>
           </div>
 
-          {tournaments.length === 0 ? (
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <Card key={i}>
+                  <CardContent className="pt-6 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <Skeleton className="h-6 w-24" />
+                      <Skeleton className="h-5 w-5 rounded-full" />
+                    </div>
+                    <Skeleton className="h-5 w-3/4" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-1/2" />
+                      <Skeleton className="h-4 w-2/3" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : tournaments.length === 0 ? (
             <Card className="border-dashed border-2">
               <CardContent className="text-center py-16">
                 <div className="w-20 h-20 rounded-full bg-accent mx-auto mb-6 flex items-center justify-center">

@@ -97,8 +97,7 @@ export default function Navbar() {
               ].map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}
-                  onSelect={(e) => {
-                    e.preventDefault()
+                  onSelect={() => {
                     document.cookie = `locale=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
                     i18nRouter.replace(pathname || '/', { locale: lang.code })
                   }}

@@ -145,6 +145,8 @@
     "bestOf": "Mejor de {n}",
     "serve": "Saque",
     "serveColon": "Saque:",
+    "left": "Izquierda",
+    "right": "Derecha",
     "undo": "Deshacer",
     "addLeft": "Agregar punto a la izquierda",
     "addRight": "Agregar punto a la derecha"

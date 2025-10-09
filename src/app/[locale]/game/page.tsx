@@ -29,8 +29,8 @@ function GamePageInner() {
   const params = useSearchParams()
   const router = useRouter()
   const t = useTranslations('Game')
-  const leftName = (params.get("left") || "Left").toString()
-  const rightName = (params.get("right") || "Right").toString()
+  const leftName = (params.get("left") || t('left')).toString()
+  const rightName = (params.get("right") || t('right')).toString()
   const initialBestOf = (() => {
     const b = Number(params.get("bestOf") || 0)
     return [3, 5, 7].includes(b) ? (b as 3 | 5 | 7) : 5

@@ -1,0 +1,32 @@
+import type { MetadataRoute } from 'next'
+import { db } from '@/server/db'
+import { locales } from '@/i18n/config'
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://pingpongtournament.app'
+
+export async function generateSitemaps() {
+  const count = await db.tournament.count()
+  const sitemaps = Math.max(1, Math.ceil(count / 50000))
+  return Array.from({ length: sitemaps }).map((_, i) => ({ id: i }))
+}
+
+export default async function sitemap({ id }: { id: number }): Promise<MetadataRoute.Sitemap> {
+  const start = id * 50000
+  const end = start + 50000
+  const tournaments = await db.tournament.findMany({
+    select: { id: true, createdAt: true },
+    orderBy: { createdAt: 'asc' },
+    skip: start,
+    take: 50000,
+  })
+
+  return tournaments.map((t) => ({
+    url: `${BASE_URL}/${locales[0]}/tournament/${t.id}`,
+    lastModified: t.createdAt,
+    alternates: {
+      languages: Object.fromEntries(
+        locales.map((l) => [l, `${BASE_URL}/${l}/tournament/${t.id}`])
+      ),
+    },
+  }))
+}

@@ -59,16 +59,14 @@ export default function UserMenu() {
         <DropdownMenuSeparator />
         {/* Language switcher moved to navbar flag dropdown */}
         <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault()
+          onSelect={() => {
             router.push(`/${locale}/tournaments`)
           }}
         >
           {t('tournaments')}
         </DropdownMenuItem>
         <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault()
+          onSelect={() => {
             router.push(`/${locale}/game`)
           }}
         >
@@ -79,8 +77,7 @@ export default function UserMenu() {
         {session && (
           <DropdownMenuItem
             className="sm:hidden"
-            onSelect={(e) => {
-              e.preventDefault()
+            onSelect={() => {
               router.push("/tournament/new")
             }}
           >
@@ -89,24 +86,21 @@ export default function UserMenu() {
         )}
         <DropdownMenuSeparator className="sm:hidden" />
         <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault()
+          onSelect={() => {
             router.push(`/${locale}/rules`)
           }}
         >
           {t('rules')}
         </DropdownMenuItem>
         <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault()
+          onSelect={() => {
             router.push(`/${locale}/tos`)
           }}
         >
           {t('terms')}
         </DropdownMenuItem>
         <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault()
+          onSelect={() => {
             router.push(`/${locale}/privacy`)
           }}
         >
