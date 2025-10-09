@@ -45,14 +45,14 @@ export default function Navbar() {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex-shrink-0">
-            <Link href={`/${locale}`} className="block">
+            <Link href='/' className="block">
               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground">
                 <Trophy className="w-6 h-6" />
               </div>
             </Link>
           </div>
           <div className="min-w-0">
-            <Link href={`/${locale}`} className="inline-block min-w-0">
+            <Link href='/' className="inline-block min-w-0">
               <span className="sr-only">PingPongTournament</span>
               <div className="hidden lg:block text-xl font-bold truncate">PingPongTournament</div>
               <div className="hidden lg:block text-xs text-muted-foreground">{t('subtitle')}</div>

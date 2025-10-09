@@ -13,14 +13,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
-import { useLocale } from "next-intl"
 import { useTranslations } from "next-intl"
 
 export default function UserMenu() {
   const t = useTranslations('UserMenu')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const locale = useLocale()
 
   if (status === "loading") {
     return <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
@@ -60,14 +58,14 @@ export default function UserMenu() {
         {/* Language switcher moved to navbar flag dropdown */}
         <DropdownMenuItem
           onSelect={() => {
-            router.push(`/${locale}/tournaments`)
+            router.push(`/tournaments`)
           }}
         >
           {t('tournaments')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
-            router.push(`/${locale}/game`)
+            router.push(`/game`)
           }}
         >
           {t('game')}
@@ -87,21 +85,21 @@ export default function UserMenu() {
         <DropdownMenuSeparator className="sm:hidden" />
         <DropdownMenuItem
           onSelect={() => {
-            router.push(`/${locale}/rules`)
+            router.push(`/rules`)
           }}
         >
           {t('rules')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
-            router.push(`/${locale}/tos`)
+            router.push(`/tos`)
           }}
         >
           {t('terms')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
-            router.push(`/${locale}/privacy`)
+            router.push(`/privacy`)
           }}
         >
           {t('privacy')}
