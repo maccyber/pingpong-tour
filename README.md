@@ -128,3 +128,4 @@ pnpm prisma generate
 ```
 
 3. Start the app and sign in via Discord. Only the tournament owner can create, edit, or delete their tournaments.
+
