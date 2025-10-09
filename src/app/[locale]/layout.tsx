@@ -1,10 +1,11 @@
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, getLocale, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import Navbar from '@/components/navbar'
 import {hasLocale} from 'next-intl'
 import {notFound} from 'next/navigation'
 import {routing} from '@/i18n/routing'
 import {setRequestLocale} from 'next-intl/server'
+import { TRPCProvider } from "@/trpc/provider";
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> }
 
@@ -12,12 +13,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const messages = await getMessages()
+  const messages = (await import(`../../../messages/${locale}.json`)).default
   return (
-    <NextIntlClientProvider messages={messages} locale={locale} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
-      <Navbar />
-      {children}
-    </NextIntlClientProvider>
+    <TRPCProvider>
+      <NextIntlClientProvider messages={messages} locale={locale} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
+        <Navbar />
+        {children}
+      </NextIntlClientProvider>
+    </TRPCProvider>
   )
 }
 

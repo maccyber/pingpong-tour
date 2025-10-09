@@ -1,8 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getTranslations } from "next-intl/server"
 
-export default async function RulesPage() {
-  const t = await getTranslations('RulesPage')
+export default async function RulesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'RulesPage' })
   return (
     <div className="min-h-screen bg-background">
       <main className="container mx-auto px-4 py-6 md:py-8 max-w-4xl space-y-6">

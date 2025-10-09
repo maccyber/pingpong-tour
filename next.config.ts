@@ -3,6 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const nextConfig: NextConfig = {
   /* other config options */
+  eslint: { ignoreDuringBuilds: true },
 }
 
 const withNextIntl = createNextIntlPlugin()

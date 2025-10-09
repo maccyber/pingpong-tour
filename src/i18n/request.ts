@@ -1,12 +1,12 @@
 import {getRequestConfig} from 'next-intl/server'
-import {routing} from '@/i18n/routing'
-import {hasLocale} from 'next-intl'
+import {defaultLocale} from '@/i18n/config'
 
-export default getRequestConfig(async ({requestLocale}) => {
-  const requested = await requestLocale
-  const locale = hasLocale(routing.locales, requested) ? (requested as string) : routing.defaultLocale
+// Use the locale resolved from the URL routing.
+// This ensures `/no` loads Norwegian even if a cookie/header prefers English.
+export default getRequestConfig(async ({locale}) => {
+  const activeLocale = locale ?? defaultLocale
   return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    locale: activeLocale,
+    messages: (await import(`../../messages/${activeLocale}.json`)).default,
   }
 })

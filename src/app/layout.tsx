@@ -4,6 +4,8 @@ import "./globals.css";
 import { TRPCProvider } from "@/trpc/provider";
 import { getLocale } from 'next-intl/server'
 
+export const dynamic = 'force-dynamic'
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

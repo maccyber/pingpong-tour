@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server"
 
-export default async function TermsPage() {
-  const t = await getTranslations('TOS')
+export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'TOS' })
   const date = new Date().toISOString().slice(0, 10)
   return (
     <div className="min-h-screen bg-background">

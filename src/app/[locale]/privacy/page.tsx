@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server"
 
-export default async function PrivacyPage() {
-  const t = await getTranslations('Privacy')
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'Privacy' })
   const date = new Date().toISOString().slice(0, 10)
   return (
     <div className="min-h-screen bg-background">

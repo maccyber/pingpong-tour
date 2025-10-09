@@ -27,6 +27,9 @@ export default function Navbar() {
     const map: Record<string, string> = {
       tournament: tb('tournament'),
       new: tb('new'),
+      rules: t('rules'),
+      game: t('game'),
+      tournaments: t('tournaments'),
     }
     if (map[seg]) return map[seg]
     if (index > 0 && segments[index - 1] === "tournament") {
