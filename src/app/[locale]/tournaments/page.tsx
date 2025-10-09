@@ -122,13 +122,8 @@ export default function TournamentsPage() {
                     <CardHeader>
                       <div className="flex items-start justify-between mb-2">
                         <Badge
-                          className={
-                            tournament.status === "in_progress"
-                              ? "bg-primary"
-                              : tournament.status === "upcoming"
-                                ? "bg-secondary"
-                                : "bg-black text-white"
-                          }
+                          variant={tournament.status === "upcoming" ? "secondary" : "default"}
+                          className={tournament.status === "completed" ? "bg-black text-white" : undefined}
                         >
                           {t(`status_${tournament.status}` as any)}
                         </Badge>

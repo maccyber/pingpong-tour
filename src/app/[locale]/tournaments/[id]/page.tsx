@@ -93,13 +93,8 @@ export default function TournamentPage() {
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-2xl font-bold text-balance">{tournament.name}</h1>
               <Badge
-                className={
-                  tournament.status === "in_progress"
-                    ? "bg-primary"
-                    : tournament.status === "upcoming"
-                      ? "bg-secondary"
-                      : "bg-black text-white"
-                }
+                variant={tournament.status === "upcoming" ? "secondary" : "default"}
+                className={tournament.status === "completed" ? "bg-black text-white" : undefined}
               >
                 {tt(`status_${tournament.status}` as any)}
               </Badge>

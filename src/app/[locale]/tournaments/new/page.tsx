@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl"
 
 export default function NewTournamentPage() {
   const t = useTranslations('NewTournament')
+  const tc = useTranslations('Common')
   const { data: session, status } = useSession()
   const locale = useLocale()
   const router = useRouter()
@@ -282,7 +283,7 @@ export default function NewTournamentPage() {
               className="flex-1 bg-primary hover:bg-primary/90"
               disabled={!tournamentName || !tournamentDate || players.length < 2 || createTournament.isPending}
             >
-              {createTournament.isPending ? t('Common.creating') : t('create')}
+              {createTournament.isPending ? tc('creating') : t('create')}
             </Button>
             <Link href="/" className="flex-1">
               <Button type="button" variant="outline" className="w-full bg-transparent">
@@ -295,4 +296,3 @@ export default function NewTournamentPage() {
     </div>
   )
 }
-
