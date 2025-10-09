@@ -3,8 +3,9 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { Match } from "@/lib/types"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
+import { useLocale, useTranslations } from "next-intl"
 
 interface BracketViewProps {
   matches: Match[]
@@ -14,18 +15,25 @@ interface BracketViewProps {
 }
 
 export default function BracketView({ matches, onMatchClick, bestOf = 5, tournamentId }: BracketViewProps) {
-  const rounds = matches.reduce(
-    (acc, match) => {
-      const existingRound = acc.find((r) => r.name === match.round)
-      if (existingRound) {
-        existingRound.matches.push(match)
-      } else {
-        acc.push({ name: match.round, matches: [match] })
-      }
-      return acc
-    },
-    [] as { name: string; matches: Match[] }[],
-  )
+  const t = useTranslations('Bracket')
+  const locale = useLocale()
+
+  const totalRounds = (matches.reduce((m, cur) => Math.max(m, cur.roundIndex), 0) || 0) + 1
+
+  const rounds = matches.reduce((acc, match) => {
+    const existing = acc.find((r) => r.roundIndex === match.roundIndex)
+    if (existing) existing.matches.push(match)
+    else acc.push({ roundIndex: match.roundIndex, matches: [match] })
+    return acc
+  }, [] as { roundIndex: number; matches: Match[] }[]).sort((a, b) => a.roundIndex - b.roundIndex)
+
+  const roundTitle = (roundIndex: number) => {
+    const matchesInRound = Math.pow(2, totalRounds - roundIndex - 1)
+    if (matchesInRound === 1) return t('round.final')
+    if (matchesInRound === 2) return t('round.semiFinals')
+    if (matchesInRound === 4) return t('round.quarterFinals')
+    return t('round.roundOf', { n: matchesInRound * 2 })
+  }
 
   if (matches.length === 0) {
     return (
@@ -35,8 +43,8 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
             <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
               <span className="text-3xl">🏓</span>
             </div>
-            <h3 className="text-lg font-semibold mb-2">No Matches Yet</h3>
-            <p className="text-sm text-muted-foreground">Matches will appear here once the tournament begins</p>
+            <h3 className="text-lg font-semibold mb-2">{t('noMatchesTitle')}</h3>
+            <p className="text-sm text-muted-foreground">{t('noMatchesSubtitle')}</p>
           </div>
         </CardContent>
       </Card>
@@ -51,7 +59,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
             key={roundIndex}
             className="flex flex-col gap-4 w-full md:min-w-[280px] md:w-auto"
           >
-            <h3 className="text-lg font-bold text-center md:text-center mb-2">{round.name}</h3>
+            <h3 className="text-lg font-bold text-center md:text-center mb-2">{roundTitle(round.roundIndex)}</h3>
             <div className="flex flex-col gap-4 md:justify-around md:min-h-[600px]">
               {round.matches.map((match) => (
                 <Card
@@ -88,7 +96,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
                       </div>
 
                       {/* VS Divider */}
-                      <div className="text-center text-xs text-muted-foreground">vs</div>
+                      <div className="text-center text-xs text-muted-foreground">{t('vs')}</div>
 
                       {/* Player 2 */}
                       <div
@@ -102,7 +110,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
                     </div>
 
                     {match.winner && (
-                      <Badge className="mt-3 w-full justify-center bg-black text-white">Winner: {match.winner}</Badge>
+                      <Badge className="mt-3 w-full justify-center bg-black text-white">{t('winner')}: {match.winner}</Badge>
                     )}
 
                     {!match.winner &&
@@ -111,7 +119,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
                       match.player1 !== "BYE" &&
                       match.player2 !== "BYE" && (
                         <Badge variant="outline" className="mt-3 w-full justify-center">
-                          Upcoming
+                          {t('upcoming')}
                         </Badge>
                       )}
 
@@ -126,7 +134,7 @@ export default function BracketView({ matches, onMatchClick, bestOf = 5, tournam
                             href={`/game?left=${encodeURIComponent(match.player1)}&right=${encodeURIComponent(match.player2)}&bestOf=${bestOf}${tournamentId ? `&tournamentId=${encodeURIComponent(tournamentId)}&matchId=${encodeURIComponent(match.id)}` : ""}`}
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <Button size="sm" variant="outline">Start Game</Button>
+                            <Button size="sm" variant="outline">{t('startGame')}</Button>
                           </Link>
                         </div>
                       )}

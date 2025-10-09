@@ -13,10 +13,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
+import { useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
 
 export default function UserMenu() {
+  const t = useTranslations('UserMenu')
   const { data: session, status } = useSession()
   const router = useRouter()
+  const locale = useLocale()
 
   if (status === "loading") {
     return <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
@@ -24,7 +28,7 @@ export default function UserMenu() {
 
   if (!session) {
     return (
-      <Button variant="outline" size="sm" onClick={() => signIn()}>Sign in</Button>
+      <Button variant="outline" size="sm" onClick={() => signIn()}>{t('signIn')}</Button>
     )
   }
 
@@ -44,8 +48,8 @@ export default function UserMenu() {
             <AvatarImage src={image} alt={name} />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
-          {/* Hide the user name on small screens to avoid overflow */}
-          <span className="hidden sm:inline text-sm font-medium group-hover:opacity-90 max-w-[160px] truncate">
+          {/* Hide the user name on small/medium screens to avoid overflow */}
+          <span className="hidden md:inline text-sm font-medium group-hover:opacity-90 max-w-[160px] truncate">
             {name}
           </span>
         </button>
@@ -53,21 +57,22 @@ export default function UserMenu() {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel className="max-w-[220px] truncate">{name}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {/* Language switcher moved to navbar flag dropdown */}
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
-            router.push("/tournaments")
+            router.push(`/${locale}/tournaments`)
           }}
         >
-          Tournaments
+          {t('tournaments')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
-            router.push("/game")
+            router.push(`/${locale}/game`)
           }}
         >
-          Game
+          {t('game')}
         </DropdownMenuItem>
         <DropdownMenuSeparator className="sm:hidden" />
         {/* Small screens: expose Create action inside the menu */}
@@ -79,36 +84,36 @@ export default function UserMenu() {
               router.push("/tournament/new")
             }}
           >
-            New Tournament
+            {t('newTournament')}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator className="sm:hidden" />
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
-            router.push("/rules")
+            router.push(`/${locale}/rules`)
           }}
         >
-          Rules
+          {t('rules')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
-            router.push("/tos")
+            router.push(`/${locale}/tos`)
           }}
         >
-          Terms of Service
+          {t('terms')}
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault()
-            router.push("/privacy")
+            router.push(`/${locale}/privacy`)
           }}
         >
-          Privacy Policy
+          {t('privacy')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => signOut()}>Sign out</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => signOut()}>{t('signOut')}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -5,7 +5,7 @@ import { ArrowLeft, Trophy, Users, Trash, Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import BracketView from "@/components/bracket-view"
 import StandingsTable from "@/components/standings-table"
 import MatchModal from "@/components/match-modal"
@@ -13,10 +13,16 @@ import type { Tournament, Match } from "@/lib/types"
 import { useParams, useRouter } from "next/navigation"
 import { trpc } from "@/trpc/client"
 import UserMenu from "@/components/user-menu"
+import { useTranslations } from "next-intl"
+import { useLocale } from "next-intl"
 
 export default function TournamentPage() {
+  const t = useTranslations('TournamentPage')
+  const tc = useTranslations('Common')
+  const tt = useTranslations('TournamentsPage')
   const params = useParams()
   const router = useRouter()
+  const locale = useLocale()
   const tournamentId = params.id as string
 
   const utils = trpc.useUtils()
@@ -26,7 +32,7 @@ export default function TournamentPage() {
       await utils.tournament.list.invalidate()
       router.push("/")
     },
-    onError: (err) => alert(err.message || "Failed to delete tournament"),
+    onError: (err) => alert(err.message || useTranslations('Errors')('failedDelete') as unknown as string),
   })
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null)
   const [copied, setCopied] = useState(false)
@@ -55,10 +61,10 @@ export default function TournamentPage() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Tournament not found</h2>
-          <p className="text-muted-foreground mb-4">This tournament doesn't exist or has been deleted.</p>
+          <h2 className="text-2xl font-bold mb-2">{t('notFoundTitle')}</h2>
+          <p className="text-muted-foreground mb-4">{t('notFoundSubtitle')}</p>
           <Link href="/">
-            <Button>Back to Dashboard</Button>
+            <Button>{t('back')}</Button>
           </Link>
         </div>
       </div>
@@ -71,15 +77,15 @@ export default function TournamentPage() {
 
   const matchesCompleted = tournament.matches.filter((m: Match) => m.winner).length
   const matchesTotal = tournament.matches.length
-  const currentRound = tournament.matches.find((m: Match) => !m.winner)?.round || "Completed"
+  const currentRound = tournament.matches.find((m: Match) => !m.winner)?.round || t('completedRound')
 
   return (
     <div className="min-h-screen bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6 md:py-8">
-        <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
+        <Link href={'/'} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Dashboard
+          {t('back')}
         </Link>
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-2 md:mt-4">
@@ -95,11 +101,11 @@ export default function TournamentPage() {
                       : "bg-black text-white"
                 }
               >
-                {tournament.status.replace(/[-_]/g, " ")}
+                {tt(`status_${tournament.status}` as any)}
               </Badge>
             </div>
               <p className="text-sm text-muted-foreground">
-                {tournament.type === "single" ? "Single" : "Double"} Elimination • Best of {tournament.bestOf ?? 5} • {tournament.date}
+                {tc(tournament.type)} {tc('elimination')} • {tc('bestOf', {n: (tournament.bestOf ?? 5) as number})} • {tournament.date}
               </p>
           </div>
 
@@ -113,22 +119,22 @@ export default function TournamentPage() {
                   setCopied(true)
                   setTimeout(() => setCopied(false), 1500)
                 } catch (e) {
-                  alert("Failed to copy link")
+                  alert(t('copyFailed'))
                 }
               }}
             >
               <Copy className="w-4 h-4 sm:mr-2" />
-              <span className="hidden sm:inline">{copied ? "Copied" : "Copy Link"}</span>
+              <span className="hidden sm:inline">{copied ? t('copied') : t('copyLink')}</span>
             </Button>
 
             {tournament.canEdit && (
               <Button variant="destructive" size="sm" onClick={() => {
-                if (confirm("Delete this tournament? This cannot be undone.")) {
+                if (confirm(t('confirmDelete'))) {
                   deleteTournament.mutate({ id: tournamentId })
                 }
               }}>
                 <Trash className="w-4 h-4 sm:mr-2" />
-                <span className="hidden sm:inline">Delete</span>
+                <span className="hidden sm:inline">{t('delete')}</span>
               </Button>
             )}
           </div>
@@ -143,7 +149,7 @@ export default function TournamentPage() {
                   <Users className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Players</p>
+                  <p className="text-xs text-muted-foreground">{t('players')}</p>
                   <p className="text-lg font-bold">{tournament.players.length}</p>
                 </div>
               </div>
@@ -153,7 +159,7 @@ export default function TournamentPage() {
                 <Trophy className="w-5 h-5 text-secondary" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Matches</p>
+                <p className="text-xs text-muted-foreground">{t('matches')}</p>
                 <p className="text-lg font-bold">
                   {matchesCompleted}/{matchesTotal}
                 </p>
@@ -165,7 +171,7 @@ export default function TournamentPage() {
                 <span className="text-lg font-bold">🏓</span>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Progress</p>
+                <p className="text-xs text-muted-foreground">{t('progress')}</p>
                 <p className="text-lg font-bold">
                   {matchesTotal > 0 ? Math.round((matchesCompleted / matchesTotal) * 100) : 0}%
                 </p>
@@ -177,7 +183,7 @@ export default function TournamentPage() {
                 <Trophy className="w-5 h-5 text-success" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Round</p>
+                <p className="text-xs text-muted-foreground">{t('round')}</p>
                 <p className="text-lg font-bold">{currentRound}</p>
               </div>
             </div>
@@ -187,8 +193,8 @@ export default function TournamentPage() {
 
         <Tabs defaultValue="bracket" className="w-full">
           <TabsList className="mb-6">
-            <TabsTrigger value="bracket">Bracket</TabsTrigger>
-            <TabsTrigger value="standings">Standings</TabsTrigger>
+            <TabsTrigger value="bracket">{t('tabs.bracket')}</TabsTrigger>
+            <TabsTrigger value="standings">{t('tabs.standings')}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="bracket">

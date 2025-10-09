@@ -9,13 +9,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useRouter } from "next/navigation"
+import { useLocale } from "next-intl"
 import { trpc } from "@/trpc/client"
 import { useSession } from "next-auth/react"
+import { useTranslations } from "next-intl"
 
 export default function NewTournamentPage() {
+  const t = useTranslations('NewTournament')
   const { data: session, status } = useSession()
+  const locale = useLocale()
   const router = useRouter()
   const utils = trpc.useUtils()
   const createTournament = trpc.tournament.create.useMutation({
@@ -25,7 +29,7 @@ export default function NewTournamentPage() {
     },
     onError: (err) => {
       console.error("Create tournament failed:", err)
-      alert(err.message || "Failed to create tournament")
+      alert(err.message || useTranslations('NewTournament')("createFailed") as unknown as string)
     },
   })
   const [tournamentName, setTournamentName] = useState("")
@@ -77,10 +81,10 @@ export default function NewTournamentPage() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Sign in required</h2>
-          <p className="text-muted-foreground mb-4">Please sign in to create a tournament.</p>
+          <h2 className="text-2xl font-bold mb-2">{t('signInRequired')}</h2>
+          <p className="text-muted-foreground mb-4">{t('signInPrompt')}</p>
           <Link href="/">
-            <Button>Back to Dashboard</Button>
+            <Button>{t('back')}</Button>
           </Link>
         </div>
       </div>
@@ -91,29 +95,29 @@ export default function NewTournamentPage() {
     <div className="min-h-screen bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6 md:py-8 max-w-4xl">
-        <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
+        <Link href={'/'} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Dashboard
+          {t('back')}
         </Link>
         
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2 text-balance">Create New Tournament</h1>
-          <p className="text-muted-foreground">Set up your table tennis competition</p>
+          <h1 className="text-3xl font-bold mb-2 text-balance">{t('title')}</h1>
+          <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Tournament Details */}
           <Card>
             <CardHeader>
-              <CardTitle>Tournament Details</CardTitle>
-              <CardDescription>Basic information about your tournament</CardDescription>
+              <CardTitle>{t('details')}</CardTitle>
+              <CardDescription>{t('detailsDesc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Tournament Name</Label>
+                <Label htmlFor="name">{t('name')}</Label>
                 <Input
                   id="name"
-                  placeholder="e.g., Spring Championship 2025"
+                  placeholder={t('namePlaceholder')}
                   value={tournamentName}
                   onChange={(e) => setTournamentName(e.target.value)}
                   required
@@ -121,7 +125,7 @@ export default function NewTournamentPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="date">Date</Label>
+                <Label htmlFor="date">{t('date')}</Label>
                 <Input
                   id="date"
                   type="date"
@@ -132,7 +136,7 @@ export default function NewTournamentPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Tournament Type</Label>
+                <Label>{t('type')}</Label>
                 <div className="flex gap-4">
                   <button
                     type="button"
@@ -143,9 +147,9 @@ export default function NewTournamentPage() {
                         : "border-border hover:border-primary/50"
                     }`}
                   >
-                    <div className="font-semibold mb-1">Single Elimination</div>
+                    <div className="font-semibold mb-1">{t('singleTitle')}</div>
                     <div className={`text-sm ${tournamentType === "single" ? "text-white/80" : "text-foreground/80"}`}>
-                      One loss and you're out
+                      {t('singleDesc')}
                     </div>
                   </button>
                   <button
@@ -158,15 +162,15 @@ export default function NewTournamentPage() {
                         : "border-border"
                     }`}
                   >
-                    <div className="font-semibold mb-1">Double Elimination</div>
+                    <div className="font-semibold mb-1">{t('doubleTitle')}</div>
                     <div className={`text-sm ${tournamentType === "double" ? "text-white/80" : "text-foreground/80"}`}>Two losses to be eliminated</div>
-                    <div className="mt-2 inline-block rounded-full px-2 py-0.5 text-xs bg-muted text-muted-foreground">Coming soon</div>
+                    <div className="mt-2 inline-block rounded-full px-2 py-0.5 text-xs bg-muted text-muted-foreground">{t('comingSoon')}</div>
                   </button>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label>Match Format</Label>
+                <Label>{t('format')}</Label>
                 <div className="flex gap-2">
                   {[3, 5, 7].map((n) => (
                     <button
@@ -177,7 +181,7 @@ export default function NewTournamentPage() {
                         bestOf === n ? "border-black bg-black text-white" : "border-border hover:border-primary/50"
                       }`}
                     >
-                      Best of {n}
+                      {t('bestOf', {n})}
                     </button>
                   ))}
                 </div>
@@ -188,20 +192,20 @@ export default function NewTournamentPage() {
           {/* Players */}
           <Card>
             <CardHeader>
-              <CardTitle>Players</CardTitle>
-              <CardDescription>Add participants to your tournament</CardDescription>
+              <CardTitle>{t('players')}</CardTitle>
+              <CardDescription>{t('playersDesc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex gap-2">
                 <Input
-                  placeholder="Enter player name"
+                  placeholder={t('enterName')}
                   value={newPlayerName}
                   onChange={(e) => setNewPlayerName(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && (e.preventDefault(), addPlayer())}
                 />
                 <Button type="button" onClick={addPlayer} className="bg-primary hover:bg-primary/90">
                   <Plus className="w-4 h-4 mr-2" />
-                  Add
+                  {t('add')}
                 </Button>
               </div>
 
@@ -209,7 +213,7 @@ export default function NewTournamentPage() {
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-sm font-medium">
-                      {players.length} {players.length === 1 ? "Player" : "Players"} Added
+                      {t('playersAdded', {count: players.length})}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -236,7 +240,7 @@ export default function NewTournamentPage() {
                         checked={useRanking}
                         onChange={(e) => setUseRanking(e.target.checked)}
                       />
-                      <Label htmlFor="useRanking">Use ranking to seed (lowest seeds play each other)</Label>
+                      <Label htmlFor="useRanking">{t('useRanking')}</Label>
                     </div>
                     {useRanking && (
                       <div className="space-y-3">
@@ -244,12 +248,12 @@ export default function NewTournamentPage() {
                           <div key={p} className="space-y-1">
                             <div className="font-medium truncate" title={p}>{p}</div>
                             <div className="w-40">
-                              <Label htmlFor={`rank-${p}`} className="text-xs">Seed number (1 = best)</Label>
+                              <Label htmlFor={`rank-${p}`} className="text-xs">{t('seedNumber')}</Label>
                               <Input
                                 id={`rank-${p}`}
                                 type="number"
                                 min={1}
-                                placeholder="e.g. 12"
+                                placeholder={t('seedPlaceholder')}
                                 value={ranks[p] ?? ""}
                                 onChange={(e) =>
                                   setRanks((prev) => ({ ...prev, [p]: e.target.value }))
@@ -266,7 +270,7 @@ export default function NewTournamentPage() {
 
               {players.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p className="text-sm">No players added yet</p>
+                  <p className="text-sm">{t('none')}</p>
                 </div>
               )}
             </CardContent>
@@ -279,11 +283,11 @@ export default function NewTournamentPage() {
               className="flex-1 bg-primary hover:bg-primary/90"
               disabled={!tournamentName || !tournamentDate || players.length < 2 || createTournament.isPending}
             >
-              {createTournament.isPending ? "Creating..." : "Create Tournament"}
+              {createTournament.isPending ? t('Common.creating') : t('create')}
             </Button>
             <Link href="/" className="flex-1">
               <Button type="button" variant="outline" className="w-full bg-transparent">
-                Cancel
+                {t('cancel')}
               </Button>
             </Link>
           </div>

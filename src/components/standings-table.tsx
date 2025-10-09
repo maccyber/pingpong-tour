@@ -1,6 +1,9 @@
+"use client"
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { Player, Match } from "@/lib/types"
+import { useTranslations } from "next-intl"
 
 interface StandingsTableProps {
   players: Player[]
@@ -8,6 +11,7 @@ interface StandingsTableProps {
 }
 
 export default function StandingsTable({ players, matches }: StandingsTableProps) {
+  const t = useTranslations('Standings')
   const standings = players
     .map((player) => {
       const playerMatches = matches.filter((m) => (m.player1 === player.name || m.player2 === player.name) && m.winner)
@@ -45,7 +49,7 @@ export default function StandingsTable({ players, matches }: StandingsTableProps
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tournament Standings</CardTitle>
+        <CardTitle>{t('title')}</CardTitle>
       </CardHeader>
       <CardContent>
         {standings.length === 0 ? (
@@ -53,21 +57,21 @@ export default function StandingsTable({ players, matches }: StandingsTableProps
             <div className="w-16 h-16 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
               <span className="text-3xl">📊</span>
             </div>
-            <h3 className="text-lg font-semibold mb-2">No Standings Yet</h3>
-            <p className="text-sm text-muted-foreground">Player standings will appear here as matches are completed</p>
+            <h3 className="text-lg font-semibold mb-2">{t('emptyTitle')}</h3>
+            <p className="text-sm text-muted-foreground">{t('emptySubtitle')}</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left py-3 px-4 font-semibold text-sm">Rank</th>
-                  <th className="text-left py-3 px-4 font-semibold text-sm">Player</th>
-                  <th className="text-center py-3 px-4 font-semibold text-sm">W</th>
-                  <th className="text-center py-3 px-4 font-semibold text-sm">L</th>
-                  <th className="text-center py-3 px-4 font-semibold text-sm">Points</th>
-                  <th className="text-center py-3 px-4 font-semibold text-sm">Sets W/L</th>
-                  <th className="text-center py-3 px-4 font-semibold text-sm">Status</th>
+                  <th className="text-left py-3 px-4 font-semibold text-sm">{t('rank')}</th>
+                  <th className="text-left py-3 px-4 font-semibold text-sm">{t('player')}</th>
+                  <th className="text-center py-3 px-4 font-semibold text-sm">{t('w')}</th>
+                  <th className="text-center py-3 px-4 font-semibold text-sm">{t('l')}</th>
+                  <th className="text-center py-3 px-4 font-semibold text-sm">{t('points')}</th>
+                  <th className="text-center py-3 px-4 font-semibold text-sm">{t('sets')}</th>
+                  <th className="text-center py-3 px-4 font-semibold text-sm">{t('status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -97,9 +101,9 @@ export default function StandingsTable({ players, matches }: StandingsTableProps
                       </td>
                       <td className="py-3 px-4 text-center">
                         {rank <= 4 ? (
-                          <Badge className="bg-success">Qualified</Badge>
+                          <Badge className="bg-success">{t('qualified')}</Badge>
                         ) : (
-                          <Badge variant="outline">Active</Badge>
+                          <Badge variant="outline">{t('active')}</Badge>
                         )}
                       </td>
                     </tr>

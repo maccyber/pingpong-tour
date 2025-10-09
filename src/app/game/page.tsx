@@ -5,6 +5,7 @@ import { Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useRouter, useSearchParams } from "next/navigation"
 import { trpc } from "@/trpc/client"
+import { useTranslations } from "next-intl"
 
 type Side = "L" | "R"
 type Snapshot = {
@@ -27,6 +28,7 @@ export default function GamePage() {
 function GamePageInner() {
   const params = useSearchParams()
   const router = useRouter()
+  const t = useTranslations('Game')
   const leftName = (params.get("left") || "Left").toString()
   const rightName = (params.get("right") || "Right").toString()
   const initialBestOf = (() => {
@@ -50,7 +52,7 @@ function GamePageInner() {
       if (tournamentId) router.push(`/tournament/${tournamentId}`)
       else router.back()
     },
-    onError: (err) => alert(err.message || "Failed to update match"),
+    onError: (err) => alert(err.message || useTranslations('Errors')('failedUpdateMatch') as unknown as string),
   })
 
   // Compute current server based on points in the current set
@@ -139,8 +141,8 @@ function GamePageInner() {
         {!serveChosen && !matchWinner && (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-background/80 backdrop-blur">
             <div className="rounded-xl border bg-card/95 p-6 shadow-lg text-center w-[min(92vw,28rem)]">
-              <div className="text-xl md:text-2xl font-bold mb-2">Who won the serve?</div>
-              <div className="text-sm text-muted-foreground mb-4">Choose the initial server to start the match</div>
+              <div className="text-xl md:text-2xl font-bold mb-2">{t('whoWonServe')}</div>
+              <div className="text-sm text-muted-foreground mb-4">{t('chooseInitial')}</div>
               <div className="grid grid-cols-2 gap-3">
                 <Button
                   className="w-full"
@@ -170,11 +172,11 @@ function GamePageInner() {
         {matchWinner && (
           <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
             <div className="pointer-events-auto rounded-xl border bg-card/90 backdrop-blur p-6 shadow-lg text-center">
-              <div className="text-2xl md:text-3xl font-bold mb-2">Winner</div>
+              <div className="text-2xl md:text-3xl font-bold mb-2">{t('winner')}</div>
               <div className="text-xl md:text-2xl">
                 {matchWinner === "L" ? leftName : rightName}
               </div>
-              <div className="mt-4 text-sm text-muted-foreground">Use Undo to correct or continue scoring for next match.</div>
+              <div className="mt-4 text-sm text-muted-foreground">{t('undoHint')}</div>
             </div>
           </div>
         )}
@@ -184,7 +186,7 @@ function GamePageInner() {
             <span className="font-semibold flex items-center gap-2">
               {leftName}
               {leftSets === Math.ceil(bestOf / 2) - 1 && (
-                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">Match Point</span>
+                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
               )}
             </span>
             <span className="font-mono text-base">{leftSets}</span>
@@ -193,11 +195,11 @@ function GamePageInner() {
             <span className="font-semibold flex items-center gap-2">
               {rightName}
               {rightSets === Math.ceil(bestOf / 2) - 1 && (
-                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">Match Point</span>
+                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
               )}
             </span>
             <span className="opacity-60">•</span>
-            <span className="">Best of {bestOf}</span>
+            <span className="">{t('bestOf', {n: bestOf})}</span>
           </div>
         </div>
         {/* Bottom controls: serve indicator (mobile) + undo */}
@@ -208,7 +210,7 @@ function GamePageInner() {
               <div className="flex items-center gap-2 md:hidden">
                 <span className="inline-flex items-center gap-2 rounded-full bg-black text-white px-3 py-1.5 text-sm font-medium">
                   <span className="inline-block size-3.5 rounded-full bg-white" />
-                  Serve: {server === "L" ? leftName : rightName}
+                  {t('serveColon')} {server === "L" ? leftName : rightName}
                 </span>
               </div>
             )}
@@ -220,7 +222,7 @@ function GamePageInner() {
               disabled={history.length === 0}
             >
               <Undo2 className="w-4 h-4 mr-2" />
-              Undo
+              {t('undo')}
             </Button>
           </div>
         </div>
@@ -233,7 +235,7 @@ function GamePageInner() {
           {/* Left half */}
           <button
             type="button"
-            aria-label="Add point to left"
+            aria-label={t('addLeft')}
             className="group relative flex-1 bg-accent hover:bg-accent/90 active:scale-[0.999] transition-colors select-none"
             onClick={() => addPoint("L")}
           >
@@ -243,7 +245,7 @@ function GamePageInner() {
               <div className="pointer-events-none absolute top-4 left-4 z-10">
                 <div className="hidden md:flex items-center gap-2">
                   <div className="size-5 md:size-6 rounded-full bg-black shadow ring-1 ring-border" />
-                  <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">Serve</span>
+                  <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">{t('serve')}</span>
                 </div>
               </div>
             )}
@@ -261,7 +263,7 @@ function GamePageInner() {
           {/* Right half */}
           <button
             type="button"
-            aria-label="Add point to right"
+            aria-label={t('addRight')}
             className="group relative flex-1 bg-accent/70 hover:bg-accent/60 active:scale-[0.999] transition-colors select-none"
             onClick={() => addPoint("R")}
           >
@@ -270,7 +272,7 @@ function GamePageInner() {
             {serveChosen && server === "R" && (
               <div className="pointer-events-none absolute top-4 right-4 z-10">
                 <div className="hidden md:flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">Serve</span>
+                  <span className="px-2 py-0.5 rounded-full bg-black text-white text-[10px] md:text-xs uppercase tracking-wide">{t('serve')}</span>
                   <div className="size-5 md:size-6 rounded-full bg-black shadow ring-1 ring-border" />
                 </div>
               </div>

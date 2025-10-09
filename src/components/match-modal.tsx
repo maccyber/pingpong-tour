@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import type { Match } from "@/lib/types"
 import { trpc } from "@/trpc/client"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 interface MatchModalProps {
   match: Match
@@ -19,11 +20,12 @@ interface MatchModalProps {
 }
 
 export default function MatchModal({ match, tournamentId, tournamentBestOf, onClose, onUpdate }: MatchModalProps) {
+  const t = useTranslations('MatchModal')
   const [score1, setScore1] = useState(match.score1?.toString() || "")
   const [score2, setScore2] = useState(match.score2?.toString() || "")
   const updateMatch = trpc.tournament.updateMatch.useMutation({
     onSuccess: () => onUpdate(),
-    onError: (err) => alert(err.message || "Not allowed"),
+    onError: (err) => alert(err.message || t('errorNotAllowed')),
   })
   const router = useRouter()
 
@@ -48,7 +50,7 @@ export default function MatchModal({ match, tournamentId, tournamentBestOf, onCl
       <Card className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Match Details</CardTitle>
+            <CardTitle>{t('title')}</CardTitle>
             <Button variant="ghost" size="icon" onClick={onClose}>
               <X className="w-4 h-4" />
             </Button>
@@ -75,7 +77,7 @@ export default function MatchModal({ match, tournamentId, tournamentBestOf, onCl
           </div>
 
           {/* VS Divider */}
-          <div className="text-center text-lg font-bold text-muted-foreground">VS</div>
+          <div className="text-center text-lg font-bold text-muted-foreground">{t('vs')}</div>
 
           {/* Player 2 */}
           <div className="space-y-2">
@@ -98,7 +100,7 @@ export default function MatchModal({ match, tournamentId, tournamentBestOf, onCl
           {/* Winner Display */}
           {winner && (
             <div className="p-4 bg-success/10 border border-success rounded-lg text-center">
-              <p className="text-sm text-muted-foreground mb-1">Winner</p>
+              <p className="text-sm text-muted-foreground mb-1">{t('winner')}</p>
               <p className="text-lg font-bold">{winner}</p>
             </div>
           )}
@@ -119,14 +121,14 @@ export default function MatchModal({ match, tournamentId, tournamentBestOf, onCl
                   router.push(`/game?${params.toString()}`)
                 }}
               >
-                Start Game
+                {t('startGame')}
               </Button>
             )}
             <Button onClick={handleSave} className="flex-1 bg-primary hover:bg-primary/90" disabled={updateMatch.isPending}>
-              {updateMatch.isPending ? "Saving..." : "Save Score"}
+              {updateMatch.isPending ? t('saving') : t('saveScore')}
             </Button>
             <Button onClick={onClose} variant="outline" className="flex-1 bg-transparent">
-              Cancel
+              {t('cancel')}
             </Button>
           </div>
         </CardContent>

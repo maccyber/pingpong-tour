@@ -5,13 +5,17 @@ import { Plus, Trophy, Users, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import UserMenu from "@/components/user-menu"
 import { useSession } from "next-auth/react"
+import { useLocale } from "next-intl"
 import type { Tournament } from "@/lib/types"
 import { trpc } from "@/trpc/client"
+import { useTranslations } from "next-intl"
 
 export default function DashboardPage() {
+  const t = useTranslations()
+  const locale = useLocale()
   const { data: session } = useSession()
   const { data } = trpc.tournament.list.useQuery()
   const tournaments: Tournament[] = Array.isArray(data) ? data : []
@@ -30,8 +34,8 @@ export default function DashboardPage() {
         {/* Free badge / tagline */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 text-sm">
-            <span className="px-2 py-1 rounded bg-black text-white font-semibold">Free</span>
-            <span className="text-muted-foreground">Unlimited tournaments, players, and matches.</span>
+            <span className="px-2 py-1 rounded bg-black text-white font-semibold">{t("Home.free")}</span>
+            <span className="text-muted-foreground">{t("Home.freeTagline")}</span>
           </div>
         </div>
         {/* Stats Overview */}
@@ -40,7 +44,7 @@ export default function DashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Active Tournaments</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.active")}</p>
                   <p className="text-3xl font-bold text-primary">{activeTournaments}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -54,7 +58,7 @@ export default function DashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Total Players</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.totalPlayers")}</p>
                   <p className="text-3xl font-bold text-foreground">{totalPlayers}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
@@ -68,7 +72,7 @@ export default function DashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Matches Played</p>
+                  <p className="text-sm font-medium text-muted-foreground">{t("Dashboard.matchesPlayed")}</p>
                   <p className="text-3xl font-bold">{matchesPlayed}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
@@ -82,7 +86,7 @@ export default function DashboardPage() {
         {/* Tournaments List */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-balance">Tournaments</h2>
+            <h2 className="text-2xl font-bold text-balance">{t("Dashboard.tournaments")}</h2>
           </div>
 
           {tournaments.length === 0 ? (
@@ -91,12 +95,12 @@ export default function DashboardPage() {
                 <div className="w-20 h-20 rounded-full bg-accent mx-auto mb-6 flex items-center justify-center">
                   <Trophy className="w-10 h-10 text-muted-foreground" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">No tournaments yet</h3>
-                <p className="text-muted-foreground mb-6">Get started by creating your first table tennis tournament</p>
-                <Link href="/tournament/new">
+                <h3 className="text-xl font-semibold mb-2">{t("Dashboard.noTournaments")}</h3>
+                <p className="text-muted-foreground mb-6">{t("Dashboard.getStarted")}</p>
+                <Link href={'/tournament/new'}>
                   <Button className="bg-primary hover:bg-primary/90">
                     <Plus className="w-4 h-4 mr-2" />
-                    Create Your First Tournament
+                    {t("Dashboard.createFirst")}
                   </Button>
                 </Link>
               </CardContent>
@@ -124,13 +128,13 @@ export default function DashboardPage() {
                                 : "bg-black text-white"
                           }
                         >
-                          {tournament.status.replace(/[-_]/g, " ")}
+                          {t(`TournamentsPage.status_${tournament.status}` as any)}
                         </Badge>
                         <Trophy className="w-5 h-5 text-muted-foreground" />
                       </div>
                       <CardTitle className="text-lg text-balance">{tournament.name}</CardTitle>
                       <CardDescription>
-                        {tournament.type === "single" ? "Single" : "Double"} Elimination
+                        {t(`Common.${tournament.type}`)} {t('Common.elimination')}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -141,7 +145,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="flex items-center text-sm text-muted-foreground">
                           <Users className="w-4 h-4 mr-2" />
-                          {tournament.players.length} Players
+                          {tournament.players.length} {t("Dashboard.players")}
                         </div>
                       </div>
                     </CardContent>
@@ -151,14 +155,14 @@ export default function DashboardPage() {
 
               {/* Create New Card */}
               {session && (
-                <Link href="/tournament/new">
+                <Link href={'/tournament/new'}>
                   <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full border-dashed border-2 flex items-center justify-center min-h-[240px]">
                     <CardContent className="text-center py-8">
                       <div className="w-16 h-16 rounded-full bg-accent mx-auto mb-4 flex items-center justify-center">
                         <Plus className="w-8 h-8 text-muted-foreground" />
                       </div>
-                      <h3 className="font-semibold mb-2">Create Tournament</h3>
-                      <p className="text-sm text-muted-foreground">Start a new competition</p>
+                      <h3 className="font-semibold mb-2">{t("Dashboard.createCardTitle")}</h3>
+                      <p className="text-sm text-muted-foreground">{t("Dashboard.createCardSubtitle")}</p>
                     </CardContent>
                   </Card>
                 </Link>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { trpc } from "@/trpc/client"
 import type { Tournament } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -9,11 +9,14 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Calendar, Trophy, Users } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 type StatusFilter = "all" | Tournament["status"]
 type TypeFilter = "all" | Tournament["type"]
 
 export default function TournamentsPage() {
+  const t = useTranslations('TournamentsPage')
+  const tc = useTranslations('Common')
   const { data } = trpc.tournament.list.useQuery()
   const tournaments: Tournament[] = Array.isArray(data) ? data : []
 
@@ -36,15 +39,15 @@ export default function TournamentsPage() {
     <div className="min-h-screen bg-background">
       <main className="container mx-auto px-4 py-6 md:py-8">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold mb-2 text-balance">All Tournaments</h1>
-          <p className="text-muted-foreground">Search and filter across every tournament</p>
+          <h1 className="text-3xl font-bold mb-2 text-balance">{t('title')}</h1>
+          <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
 
         {/* Filters */}
         <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 mb-6">
           <div className="flex-1 min-w-0">
             <Input
-              placeholder="Search by name or date"
+              placeholder={t('searchPlaceholder')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -58,7 +61,7 @@ export default function TournamentsPage() {
                   size="sm"
                   onClick={() => setStatus(s)}
                 >
-                  {s.replace(/[-_]/g, " ")}
+                  {t(`status_${s}` as any)}
                 </Button>
               ))}
             </div>
@@ -70,7 +73,7 @@ export default function TournamentsPage() {
                   size="sm"
                   onClick={() => setTtype(tt)}
                 >
-                  {tt === "single" ? "Single" : tt === "double" ? "Double" : "All"}
+                  {t(`type_${tt}` as any)}
                 </Button>
               ))}
             </div>
@@ -84,8 +87,8 @@ export default function TournamentsPage() {
               <div className="w-20 h-20 rounded-full bg-accent mx-auto mb-6 flex items-center justify-center">
                 <Trophy className="w-10 h-10 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">No tournaments found</h3>
-              <p className="text-muted-foreground">Try adjusting filters or search terms</p>
+              <h3 className="text-lg font-semibold mb-2">{t('emptyTitle')}</h3>
+              <p className="text-muted-foreground">{t('emptySubtitle')}</p>
             </CardContent>
           </Card>
         ) : (
@@ -108,13 +111,13 @@ export default function TournamentsPage() {
                                 : "bg-black text-white"
                           }
                         >
-                          {tournament.status.replace(/[-_]/g, " ")}
+                          {t(`status_${tournament.status}` as any)}
                         </Badge>
                         <Trophy className="w-5 h-5 text-muted-foreground" />
                       </div>
                       <CardTitle className="text-lg text-balance">{tournament.name}</CardTitle>
                       <div className="text-sm text-muted-foreground">
-                        {tournament.type === "single" ? "Single" : "Double"} Elimination • {pct}%
+                        {tc(tournament.type)} {tc('elimination')} • {pct}%
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -125,7 +128,7 @@ export default function TournamentsPage() {
                         </div>
                         <div className="flex items-center text-sm text-muted-foreground">
                           <Users className="w-4 h-4 mr-2" />
-                          {tournament.players.length} Players
+                          {tournament.players.length} {t('players')}
                         </div>
                       </div>
                     </CardContent>
@@ -139,4 +142,3 @@ export default function TournamentsPage() {
     </div>
   )
 }
-
