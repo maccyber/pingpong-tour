@@ -5,7 +5,6 @@ import { Trophy, Plus, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import UserMenu from "@/components/user-menu"
 import { useSession } from "next-auth/react"
-import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import {
   DropdownMenu,
