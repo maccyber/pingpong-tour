@@ -47,4 +47,3 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
     { width: size.width, height: size.height }
   )
 }
-

@@ -39,7 +39,7 @@ export default function TournamentPage() {
 
   useEffect(() => {
     if (tournamentId === "new") {
-      router.replace("/tournament/new")
+      router.replace("/tournaments/new")
       return
     }
   }, [tournamentId, router])

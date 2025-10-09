@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const total = (t?.matches || []).length
   const progress = total > 0 ? Math.round((completed / total) * 100) : 0
 
-  const path = `/tournament/${id}`
+  const path = `/tournaments/${id}`
   const url = `${site}/${locale}${path}`
 
   const languageAlternates: Record<string, string> = Object.fromEntries(

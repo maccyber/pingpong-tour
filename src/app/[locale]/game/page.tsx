@@ -50,7 +50,7 @@ function GamePageInner() {
   const updateMatch = trpc.tournament.updateMatch.useMutation({
     onSuccess: () => {
       // navigate back to tournament page if possible
-      if (tournamentId) router.push(`/tournament/${tournamentId}`)
+      if (tournamentId) router.push(`/tournaments/${tournamentId}`)
       else router.back()
     },
     onError: (err) => alert(err.message || useTranslations('Errors')('failedUpdateMatch') as unknown as string),

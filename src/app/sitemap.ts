@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/tournaments',
-    '/tournament/new',
+    '/tournaments/new',
     '/game',
     '/rules',
     '/tos',
@@ -37,4 +37,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 }
-

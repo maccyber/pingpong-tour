@@ -117,7 +117,7 @@ export default function TournamentsPage() {
               const total = tournament.matches.length
               const pct = total > 0 ? Math.round((completed / total) * 100) : 0
               return (
-                <Link key={tournament.id} href={`/tournament/${tournament.id}`}>
+                <Link key={tournament.id} href={`/tournaments/${tournament.id}`}>
                   <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
                     <CardHeader>
                       <div className="flex items-start justify-between mb-2">

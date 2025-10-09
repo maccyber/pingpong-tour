@@ -24,7 +24,7 @@ export default function NewTournamentPage() {
   const createTournament = trpc.tournament.create.useMutation({
     onSuccess: async (res) => {
       await utils.tournament.list.invalidate()
-      router.push(`/tournament/${res.id}`)
+      router.push(`/tournaments/${res.id}`)
     },
     onError: (err) => {
       console.error("Create tournament failed:", err)
@@ -295,3 +295,4 @@ export default function NewTournamentPage() {
     </div>
   )
 }
+

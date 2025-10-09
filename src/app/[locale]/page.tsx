@@ -106,7 +106,7 @@ export default function DashboardPage() {
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{t("Dashboard.noTournaments")}</h3>
                 <p className="text-muted-foreground mb-6">{t("Dashboard.getStarted")}</p>
-                <Link href={'/tournament/new'}>
+                <Link href={'/tournaments/new'}>
                   <Button className="bg-primary hover:bg-primary/90">
                     <Plus className="w-4 h-4 mr-2" />
                     {t("Dashboard.createFirst")}
@@ -117,7 +117,7 @@ export default function DashboardPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {tournaments.map((tournament) => (
-                <Link key={tournament.id} href={`/tournament/${tournament.id}`}>
+                <Link key={tournament.id} href={`/tournaments/${tournament.id}`}>
                   <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
                     <CardHeader>
                       <div className="flex items-start justify-between mb-2">
@@ -164,7 +164,7 @@ export default function DashboardPage() {
 
               {/* Create New Card */}
               {session && (
-                <Link href={'/tournament/new'}>
+                <Link href={'/tournaments/new'}>
                   <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full border-dashed border-2 flex items-center justify-center min-h-[240px]">
                     <CardContent className="text-center py-8">
                       <div className="w-16 h-16 rounded-full bg-accent mx-auto mb-4 flex items-center justify-center">

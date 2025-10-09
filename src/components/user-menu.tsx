@@ -75,7 +75,7 @@ export default function UserMenu() {
           <DropdownMenuItem
             className="sm:hidden"
             onSelect={() => {
-              router.push("/tournament/new")
+              router.push("/tournaments/new")
             }}
           >
             {t('newTournament')}

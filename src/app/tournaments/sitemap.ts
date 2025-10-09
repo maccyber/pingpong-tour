@@ -12,7 +12,6 @@ export async function generateSitemaps() {
 
 export default async function sitemap({ id }: { id: number }): Promise<MetadataRoute.Sitemap> {
   const start = id * 50000
-  const end = start + 50000
   const tournaments = await db.tournament.findMany({
     select: { id: true, createdAt: true },
     orderBy: { createdAt: 'asc' },
@@ -21,12 +20,13 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
   })
 
   return tournaments.map((t) => ({
-    url: `${BASE_URL}/${locales[0]}/tournament/${t.id}`,
+    url: `${BASE_URL}/${locales[0]}/tournaments/${t.id}`,
     lastModified: t.createdAt,
     alternates: {
       languages: Object.fromEntries(
-        locales.map((l) => [l, `${BASE_URL}/${l}/tournament/${t.id}`])
+        locales.map((l) => [l, `${BASE_URL}/${l}/tournaments/${t.id}`])
       ),
     },
   }))
 }
+

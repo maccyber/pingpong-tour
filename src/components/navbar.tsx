@@ -32,7 +32,7 @@ export default function Navbar() {
       tournaments: t('tournaments'),
     }
     if (map[seg]) return map[seg]
-    if (index > 0 && segments[index - 1] === "tournament") {
+    if (index > 0 && (segments[index - 1] === "tournament" || segments[index - 1] === "tournaments")) {
       // Treat dynamic tournament ids as "Details"
       return tb('details')
     }
@@ -72,7 +72,7 @@ export default function Navbar() {
             <Button variant="outline">{t("rules")}</Button>
           </Link>
           {session && (
-            <Link href="/tournament/new" className="hidden sm:inline-block">
+            <Link href="/tournaments/new" className="hidden sm:inline-block">
               <Button aria-label={t('newTournament')} className="bg-primary hover:bg-primary/90">
                 <Plus className="w-4 h-4 sm:mr-2" />
                 <span className="hidden sm:inline">{t('newTournament')}</span>
@@ -125,7 +125,12 @@ export default function Navbar() {
                   </Link>
                 </div>
                 {segments.map((seg, i) => {
-              const href = "/" + segments.slice(0, i + 1).join("/")
+              const segsUpToHere = segments.slice(0, i + 1)
+              // Build href, but normalize singular 'tournament' root to plural '/tournaments'
+              let href = "/" + segsUpToHere.join("/")
+              if (i === 0 && seg === "tournament") {
+                href = "/tournaments"
+              }
               const isLast = i === segments.length - 1
               const label = labelFor(seg, i)
               return (
