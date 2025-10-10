@@ -7,6 +7,14 @@
     "subtitle": "Manajer Turnamen Tenis Meja",
     "newTournament": "Turnamen Baru"
   },
+  "Setup": {
+    "title": "Selesaikan pengaturan",
+    "subtitle": "Konfirmasi informasi Anda dan setujui Ketentuan.",
+    "acceptLabel": "Saya menerima Ketentuan Layanan.",
+    "acceptCta": "Terima dan lanjutkan",
+    "viewTerms": "Lihat Ketentuan Layanan",
+    "saving": "Menyimpan..."
+  },
   "Common": {
     "single": "Tunggal",
     "double": "Ganda",

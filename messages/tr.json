@@ -7,6 +7,14 @@
     "subtitle": "Masa Tenisi Turnuva Yöneticisi",
     "newTournament": "Yeni Turnuva"
   },
+  "Setup": {
+    "title": "Kurulumu tamamla",
+    "subtitle": "Bilgilerinizi onaylayın ve Şartları kabul edin.",
+    "acceptLabel": "Hizmet Şartlarını kabul ediyorum.",
+    "acceptCta": "Kabul et ve devam et",
+    "viewTerms": "Hizmet Şartlarını görüntüle",
+    "saving": "Kaydediliyor..."
+  },
   "Common": {
     "single": "Tekli",
     "double": "Çiftli",

@@ -7,6 +7,14 @@
     "subtitle": "Gestore Tornei di Tennis da Tavolo",
     "newTournament": "Nuovo Torneo"
   },
+  "Setup": {
+    "title": "Completa la configurazione",
+    "subtitle": "Conferma le tue informazioni e accetta i Termini.",
+    "acceptLabel": "Accetto i Termini di Servizio.",
+    "acceptCta": "Accetta e continua",
+    "viewTerms": "Vedi i Termini di Servizio",
+    "saving": "Salvataggio..."
+  },
   "Common": {
     "single": "Singolo",
     "double": "Doppio",

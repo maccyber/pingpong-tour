@@ -7,6 +7,14 @@
     "subtitle": "탁구 토너먼트 관리자",
     "newTournament": "새 토너먼트"
   },
+  "Setup": {
+    "title": "설정 완료",
+    "subtitle": "정보를 확인하고 이용약관에 동의해주세요.",
+    "acceptLabel": "이용약관에 동의합니다.",
+    "acceptCta": "동의하고 계속",
+    "viewTerms": "이용약관 보기",
+    "saving": "저장 중..."
+  },
   "Common": {
     "single": "단식",
     "double": "복식",

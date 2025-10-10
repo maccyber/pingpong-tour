@@ -7,6 +7,14 @@
     "subtitle": "Administrador de Torneos de Tenis de Mesa",
     "newTournament": "Nuevo Torneo"
   },
+  "Setup": {
+    "title": "Completar configuración",
+    "subtitle": "Confirma tu información y acepta los Términos.",
+    "acceptLabel": "Acepto los Términos del Servicio.",
+    "acceptCta": "Aceptar y continuar",
+    "viewTerms": "Ver Términos del Servicio",
+    "saving": "Guardando..."
+  },
   "Common": {
     "single": "Individual",
     "double": "Doble",

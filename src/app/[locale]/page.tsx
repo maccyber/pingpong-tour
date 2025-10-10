@@ -39,7 +39,7 @@ export default function DashboardPage() {
               <p className="text-sm">
                 <span className="font-medium">{t("Home.signInBanner")}</span>
               </p>
-              <Button onClick={() => signIn()} className="cursor-pointer">
+              <Button onClick={() => signIn(undefined, { callbackUrl: `/${locale}/setup` })} className="cursor-pointer">
                 {t("Auth.signIn")}
               </Button>
             </div>

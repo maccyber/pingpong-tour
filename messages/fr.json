@@ -7,6 +7,14 @@
     "subtitle": "Gestionnaire de tournois de tennis de table",
     "newTournament": "Nouveau tournoi"
   },
+  "Setup": {
+    "title": "Finaliser la configuration",
+    "subtitle": "Confirmez vos informations et acceptez les Conditions.",
+    "acceptLabel": "J'accepte les Conditions d'utilisation.",
+    "acceptCta": "Accepter et continuer",
+    "viewTerms": "Voir les Conditions d'utilisation",
+    "saving": "Enregistrement..."
+  },
   "Common": {
     "single": "Simple",
     "double": "Double",

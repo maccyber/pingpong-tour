@@ -7,6 +7,14 @@
     "subtitle": "Bordtennis Turneringadministrator",
     "newTournament": "Ny Turnering"
   },
+  "Setup": {
+    "title": "Fullfør oppsett",
+    "subtitle": "Bekreft informasjonen din og godta vilkårene.",
+    "acceptLabel": "Jeg godtar vilkårene for bruk.",
+    "acceptCta": "Godta og fortsett",
+    "viewTerms": "Se vilkår for bruk",
+    "saving": "Lagrer..."
+  },
   "Common": {
     "single": "Enkel",
     "double": "Dobbel",

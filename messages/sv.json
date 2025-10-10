@@ -7,6 +7,14 @@
     "subtitle": "Bordtennisturneringshanterare",
     "newTournament": "Ny Turnering"
   },
+  "Setup": {
+    "title": "Slutför inställning",
+    "subtitle": "Bekräfta din info och acceptera villkoren.",
+    "acceptLabel": "Jag accepterar användarvillkoren.",
+    "acceptCta": "Acceptera och fortsätt",
+    "viewTerms": "Visa användarvillkor",
+    "saving": "Sparar..."
+  },
   "Common": {
     "single": "Singel",
     "double": "Dubbel",

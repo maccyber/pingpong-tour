@@ -7,6 +7,14 @@
     "subtitle": "Table Tennis Tournament Manager",
     "newTournament": "New Tournament"
   },
+  "Setup": {
+    "title": "Complete Setup",
+    "subtitle": "Confirm your info and accept Terms.",
+    "acceptLabel": "I accept the Terms of Service.",
+    "acceptCta": "Accept and continue",
+    "viewTerms": "View Terms of Service",
+    "saving": "Saving..."
+  },
   "Common": {
     "single": "Single",
     "double": "Double",

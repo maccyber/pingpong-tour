@@ -7,6 +7,14 @@
     "subtitle": "卓球トーナメントマネージャー",
     "newTournament": "新しいトーナメント"
   },
+  "Setup": {
+    "title": "セットアップを完了",
+    "subtitle": "情報を確認し、利用規約に同意してください。",
+    "acceptLabel": "利用規約に同意します。",
+    "acceptCta": "同意して続行",
+    "viewTerms": "利用規約を見る",
+    "saving": "保存中..."
+  },
   "Common": {
     "single": "シングル",
     "double": "ダブルス",

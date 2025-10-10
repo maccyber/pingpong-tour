@@ -7,6 +7,14 @@
     "subtitle": "Tischtennis-Turnierverwaltung",
     "newTournament": "Neues Turnier"
   },
+  "Setup": {
+    "title": "Einrichtung abschließen",
+    "subtitle": "Bestätigen Sie Ihre Daten und akzeptieren Sie die Bedingungen.",
+    "acceptLabel": "Ich akzeptiere die Nutzungsbedingungen.",
+    "acceptCta": "Akzeptieren und fortfahren",
+    "viewTerms": "Nutzungsbedingungen anzeigen",
+    "saving": "Speichern..."
+  },
   "Common": {
     "single": "Einzel",
     "double": "Doppel",

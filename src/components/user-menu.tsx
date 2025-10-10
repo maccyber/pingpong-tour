@@ -11,12 +11,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { useTranslations } from "next-intl"
+import { useTranslations, useLocale } from "next-intl"
 import { useRouter } from "@/i18n/navigation"
 
 export default function UserMenu() {
   const t = useTranslations('UserMenu')
   const { data: session, status } = useSession()
+  const locale = useLocale()
   const router = useRouter()
 
   if (status === "loading") {
@@ -25,7 +26,7 @@ export default function UserMenu() {
 
   if (!session) {
     return (
-      <Button variant="outline" size="sm" onClick={() => signIn()}>{t('signIn')}</Button>
+      <Button variant="outline" size="sm" onClick={() => signIn(undefined, { callbackUrl: `/${locale}/setup` })}>{t('signIn')}</Button>
     )
   }
 

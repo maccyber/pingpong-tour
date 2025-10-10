@@ -7,6 +7,14 @@
     "subtitle": "乒乓球锦标赛管理器",
     "newTournament": "新建锦标赛"
   },
+  "Setup": {
+    "title": "完成设置",
+    "subtitle": "确认您的信息并同意条款。",
+    "acceptLabel": "我同意服务条款。",
+    "acceptCta": "同意并继续",
+    "viewTerms": "查看服务条款",
+    "saving": "保存中..."
+  },
   "Common": {
     "single": "单打",
     "double": "双打",
