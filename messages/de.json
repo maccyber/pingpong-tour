@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Kostenlos",
-    "freeTagline": "Unbegrenzte Turniere, Spieler und Spiele."
+    "freeTagline": "Unbegrenzte Turniere, Spieler und Spiele.",
+    "signInBanner": "Melde dich an, um ein kostenloses Turnier zu registrieren — mit einem Klick."
   },
   "Dashboard": {
     "tournaments": "Turniere",

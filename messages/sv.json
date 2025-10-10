@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Gratis",
-    "freeTagline": "Obegränsade turneringar, spelare och matcher."
+    "freeTagline": "Obegränsade turneringar, spelare och matcher.",
+    "signInBanner": "Logga in för att registrera en gratis turnering — med ett klick."
   },
   "Dashboard": {
     "tournaments": "Turneringar",

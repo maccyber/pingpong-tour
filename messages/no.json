@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Gratis",
-    "freeTagline": "Ubegrensede turneringer, spillere og kamper."
+    "freeTagline": "Ubegrensede turneringer, spillere og kamper.",
+    "signInBanner": "Logg inn for å registrere en gratis turnering — med ett klikk."
   },
   "Dashboard": {
     "tournaments": "Turneringer",

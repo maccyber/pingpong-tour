@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Gratuit",
-    "freeTagline": "Tournois, joueurs et matchs illimités."
+    "freeTagline": "Tournois, joueurs et matchs illimités.",
+    "signInBanner": "Connectez-vous pour enregistrer un tournoi gratuit — en un clic."
   },
   "Dashboard": {
     "tournaments": "Tournois",

@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Gratis",
-    "freeTagline": "Turnamen, pemain, dan pertandingan tanpa batas."
+    "freeTagline": "Turnamen, pemain, dan pertandingan tanpa batas.",
+    "signInBanner": "Masuk untuk mendaftarkan turnamen gratis — sekali klik."
   },
   "Dashboard": {
     "tournaments": "Turnamen",

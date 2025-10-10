@@ -1,7 +1,8 @@
 "use client"
 
 import { Link, usePathname as useIntlPathname, useRouter as useIntlRouter } from "@/i18n/navigation"
-import { Trophy, Plus, ChevronRight } from "lucide-react"
+import { Plus, ChevronRight } from "lucide-react"
+import MaterialTrophyIcon from "@/components/icons/material-trophy"
 import { Button } from "@/components/ui/button"
 import UserMenu from "@/components/user-menu"
 import { useSession } from "next-auth/react"
@@ -48,8 +49,8 @@ export default function Navbar() {
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex-shrink-0">
             <Link href='/' className="block">
-              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-primary-foreground">
-                <Trophy className="w-6 h-6" />
+              <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary">
+                <MaterialTrophyIcon className="w-6 h-6 text-white" />
               </div>
             </Link>
           </div>

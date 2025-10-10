@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Link } from "@/i18n/navigation"
 import UserMenu from "@/components/user-menu"
-import { useSession } from "next-auth/react"
+import { useSession, signIn } from "next-auth/react"
 import { useLocale } from "next-intl"
 import type { Tournament } from "@/lib/types"
 import { trpc } from "@/trpc/client"
@@ -32,6 +32,19 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
+        {/* Sign-in banner for guests */}
+        {!session && (
+          <div className="mb-6">
+            <div className="w-full rounded-md border border-primary/20 bg-primary/5 px-4 py-3 flex items-center justify-between gap-4">
+              <p className="text-sm">
+                <span className="font-medium">{t("Home.signInBanner")}</span>
+              </p>
+              <Button onClick={() => signIn()} className="cursor-pointer">
+                {t("Auth.signIn")}
+              </Button>
+            </div>
+          </div>
+        )}
         {/* Free badge / tagline */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 text-sm">

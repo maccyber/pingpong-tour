@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { TRPCProvider } from "@/trpc/provider";
 import { getLocale } from 'next-intl/server'
+import { Analytics } from '@vercel/analytics/next';
 
 export const dynamic = 'force-dynamic'
 
@@ -24,14 +25,6 @@ export const metadata: Metadata = {
   },
   description: "PingPongTournament.app – track matches, rankings, and stats for your table tennis tournaments — free.",
   manifest: "/site.webmanifest",
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-    ],
-    shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
   keywords: [
     "table tennis",
     "ping pong",
@@ -77,6 +70,7 @@ export default async function RootLayout({
     <html lang={locale} dir={dir}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <TRPCProvider>{children}</TRPCProvider>
+        <Analytics />
       </body>
     </html>
   );

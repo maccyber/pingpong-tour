@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "Free",
-    "freeTagline": "Unlimited tournaments, players, and matches."
+    "freeTagline": "Unlimited tournaments, players, and matches.",
+    "signInBanner": "Sign in to register a free tournament — one click."
   },
   "Dashboard": {
     "tournaments": "Tournaments",

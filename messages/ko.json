@@ -17,7 +17,8 @@
   },
   "Home": {
     "free": "무료",
-    "freeTagline": "무제한 토너먼트, 선수, 경기."
+    "freeTagline": "무제한 토너먼트, 선수, 경기.",
+    "signInBanner": "무료 토너먼트를 등록하려면 로그인하세요 — 원클릭."
   },
   "Dashboard": {
     "tournaments": "토너먼트",
