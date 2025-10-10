@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import Navbar from '@/components/navbar'
+import Footer from '@/components/footer'
 import {hasLocale} from 'next-intl'
 import {notFound} from 'next/navigation'
 import {routing} from '@/i18n/routing'
@@ -19,6 +20,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <NextIntlClientProvider messages={messages} locale={locale} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
         <Navbar />
         {children}
+        <Footer />
       </NextIntlClientProvider>
     </TRPCProvider>
   )
