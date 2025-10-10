@@ -84,7 +84,23 @@ export default function Navbar() {
             <DropdownMenuTrigger asChild>
               <button aria-label="Language" className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer">
                 <span className="text-lg">
-                  {({ en: "🇬🇧", es: "🇪🇸", hi: "🇮🇳", no: "🇳🇴", sv: "🇸🇪", zh: "🇨🇳" } as Record<string, string>)[locale] || "🏳️"}
+                  {({
+                    en: "🇬🇧",
+                    es: "🇪🇸",
+                    fr: "🇫🇷",
+                    pt: "🇵🇹",
+                    de: "🇩🇪",
+                    it: "🇮🇹",
+                    ja: "🇯🇵",
+                    ko: "🇰🇷",
+                    tr: "🇹🇷",
+                    id: "🇮🇩",
+                    hi: "🇮🇳",
+                    no: "🇳🇴",
+                    sv: "🇸🇪",
+                    zh: "🇨🇳",
+                    ar: "🇸🇦",
+                  } as Record<string, string>)[locale] || "🏳️"}
                 </span>
               </button>
             </DropdownMenuTrigger>
@@ -92,10 +108,19 @@ export default function Navbar() {
               {[
                 { code: "en", label: "English", flag: "🇬🇧" },
                 { code: "es", label: "Español", flag: "🇪🇸" },
+                { code: "fr", label: "Français", flag: "🇫🇷" },
+                { code: "pt", label: "Português", flag: "🇵🇹" },
+                { code: "de", label: "Deutsch", flag: "🇩🇪" },
+                { code: "it", label: "Italiano", flag: "🇮🇹" },
+                { code: "ja", label: "日本語", flag: "🇯🇵" },
+                { code: "ko", label: "한국어", flag: "🇰🇷" },
+                { code: "tr", label: "Türkçe", flag: "🇹🇷" },
+                { code: "id", label: "Bahasa Indonesia", flag: "🇮🇩" },
                 { code: "hi", label: "हिंदी", flag: "🇮🇳" },
                 { code: "no", label: "Norsk", flag: "🇳🇴" },
                 { code: "sv", label: "Svenska", flag: "🇸🇪" },
                 { code: "zh", label: "中文", flag: "🇨🇳" },
+                { code: "ar", label: "العربية", flag: "🇸🇦" },
               ].map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}

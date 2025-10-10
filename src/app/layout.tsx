@@ -72,8 +72,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale()
+  const dir = locale && locale.toLowerCase().startsWith('ar') ? 'rtl' : 'ltr'
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={dir}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <TRPCProvider>{children}</TRPCProvider>
       </body>
