@@ -1,6 +1,7 @@
 "use client"
 
 import { Suspense, useState } from "react"
+import { useSession } from "next-auth/react"
 import { Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useSearchParams } from "next/navigation"
@@ -27,6 +28,7 @@ export default function GamePage() {
 }
 
 function GamePageInner() {
+  const { status } = useSession()
   const params = useSearchParams()
   const router = useRouter()
   const t = useTranslations('Game')
@@ -47,6 +49,8 @@ function GamePageInner() {
   const [history, setHistory] = useState<Snapshot[]>([])
   const [bestOf, setBestOf] = useState<3 | 5 | 7>(initialBestOf)
   const [matchWinner, setMatchWinner] = useState<Side | null>(null)
+  const [overlayBestOf, setOverlayBestOf] = useState<3 | 5 | 7 | null>(null)
+  const isGuest = status !== 'authenticated'
   const updateMatch = trpc.tournament.updateMatch.useMutation({
     onSuccess: () => {
       // navigate back to tournament page if possible
@@ -147,9 +151,31 @@ function GamePageInner() {
             <div className="rounded-xl border bg-card/95 p-6 shadow-lg text-center w-[min(92vw,28rem)]">
               <div className="text-xl md:text-2xl font-bold mb-2">{t('whoWonServe')}</div>
               <div className="text-sm text-muted-foreground mb-4">{t('chooseInitial')}</div>
+              {isGuest && (
+                <div className="mb-4">
+                  <div className="flex items-center justify-center gap-2">
+                    {[3,5,7].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => {
+                          setOverlayBestOf(n as 3|5|7)
+                          setBestOf(n as 3|5|7)
+                        }}
+                        className={`px-3 py-1.5 rounded-md border-2 text-sm transition-all cursor-pointer ${
+                          overlayBestOf === n ? "border-black bg-black text-white" : "border-border hover:border-primary/50"
+                        }`}
+                      >
+                        {t('bestOf', { n })}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="grid grid-cols-2 gap-3">
                 <Button
-                  className="w-full"
+                  className={"w-full"}
+                  disabled={isGuest && overlayBestOf === null}
                   onClick={() => {
                     setStartingServer("L")
                     setServeChosen(true)
@@ -159,7 +185,8 @@ function GamePageInner() {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-full"
+                  className={"w-full"}
+                  disabled={isGuest && overlayBestOf === null}
                   onClick={() => {
                     setStartingServer("R")
                     setServeChosen(true)
