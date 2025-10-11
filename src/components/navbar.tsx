@@ -124,6 +124,17 @@ export default function Navbar() {
                     pl: "🇵🇱",
                     nl: "🇳🇱",
                     bn: "🇧🇩",
+                    // New locales
+                    cs: "🇨🇿",
+                    hu: "🇭🇺",
+                    ms: "🇲🇾",
+                    el: "🇬🇷",
+                    uk: "🇺🇦",
+                    tl: "🇵🇭",
+                    fa: "🇮🇷",
+                    he: "🇮🇱",
+                    fi: "🇫🇮",
+                    da: "🇩🇰",
                   } as Record<string, string>)[locale] || "🏳️"}
                 </span>
               </button>
@@ -150,6 +161,17 @@ export default function Navbar() {
                 { code: "pl", label: "Polski", flag: "🇵🇱" },
                 { code: "nl", label: "Nederlands", flag: "🇳🇱" },
                 { code: "bn", label: "বাংলা", flag: "🇧🇩" },
+                // New locales
+                { code: "cs", label: "Čeština", flag: "🇨🇿" },
+                { code: "hu", label: "Magyar", flag: "🇭🇺" },
+                { code: "ms", label: "Bahasa Melayu", flag: "🇲🇾" },
+                { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
+                { code: "uk", label: "Українська", flag: "🇺🇦" },
+                { code: "tl", label: "Filipino", flag: "🇵🇭" },
+                { code: "fa", label: "فارسی", flag: "🇮🇷" },
+                { code: "he", label: "עברית", flag: "🇮🇱" },
+                { code: "fi", label: "Suomi", flag: "🇫🇮" },
+                { code: "da", label: "Dansk", flag: "🇩🇰" },
               ].map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}

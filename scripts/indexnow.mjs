@@ -4,12 +4,43 @@
 //   pnpm run indexnow -- / /game /tournaments
 //   pnpm run indexnow -- https://example.com/custom
 
+import fs from 'node:fs'
+import path from 'node:path'
+import url from 'node:url'
+
 const endpoint = 'https://www.bing.com/indexnow'
+
+// Minimal .env loader so the script works outside Next runtime
+function loadEnv(files = ['.env.local', '.env']) {
+  for (const f of files) {
+    const p = path.join(process.cwd(), f)
+    if (!fs.existsSync(p)) continue
+    try {
+      const txt = fs.readFileSync(p, 'utf8')
+      for (const line of txt.split(/\r?\n/)) {
+        const trimmed = line.trim()
+        if (!trimmed || trimmed.startsWith('#')) continue
+        const eq = trimmed.indexOf('=')
+        if (eq === -1) continue
+        const key = trimmed.slice(0, eq).trim()
+        let val = trimmed.slice(eq + 1).trim()
+        // strip optional quotes
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1)
+        }
+        if (!(key in process.env)) process.env[key] = val
+      }
+    } catch {
+      // ignore
+    }
+  }
+}
 
 function log(msg) { process.stdout.write(msg + '\n') }
 function err(msg) { process.stderr.write(msg + '\n') }
 
 async function main() {
+  loadEnv()
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   const key = process.env.INDEXNOW_KEY
   if (!siteUrl) {
@@ -60,4 +91,3 @@ async function main() {
 }
 
 main()
-

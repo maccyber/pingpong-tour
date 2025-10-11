@@ -65,7 +65,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale()
-  const dir = locale && locale.toLowerCase().startsWith('ar') ? 'rtl' : 'ltr'
+  const rtlLocales = ['ar', 'fa', 'he']
+  const dir = locale && rtlLocales.some((l) => locale.toLowerCase().startsWith(l)) ? 'rtl' : 'ltr'
   return (
     <html lang={locale} dir={dir}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
