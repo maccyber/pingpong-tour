@@ -136,7 +136,8 @@ export default function Navbar() {
                 <DropdownMenuItem
                   key={lang.code}
                   onSelect={() => {
-                    document.cookie = `locale=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
+                    // Persist preference for next-intl middleware (uses NEXT_LOCALE by default)
+                    document.cookie = `NEXT_LOCALE=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
                     i18nRouter.replace(pathname || '/', { locale: lang.code })
                   }}
                 >
