@@ -101,6 +101,11 @@ export default function Navbar() {
                     sv: "🇸🇪",
                     zh: "🇨🇳",
                     ar: "🇸🇦",
+                    vi: "🇻🇳",
+                    th: "🇹🇭",
+                    pl: "🇵🇱",
+                    nl: "🇳🇱",
+                    bn: "🇧🇩",
                   } as Record<string, string>)[locale] || "🏳️"}
                 </span>
               </button>
@@ -122,6 +127,11 @@ export default function Navbar() {
                 { code: "sv", label: "Svenska", flag: "🇸🇪" },
                 { code: "zh", label: "中文", flag: "🇨🇳" },
                 { code: "ar", label: "العربية", flag: "🇸🇦" },
+                { code: "vi", label: "Tiếng Việt", flag: "🇻🇳" },
+                { code: "th", label: "ไทย", flag: "🇹🇭" },
+                { code: "pl", label: "Polski", flag: "🇵🇱" },
+                { code: "nl", label: "Nederlands", flag: "🇳🇱" },
+                { code: "bn", label: "বাংলা", flag: "🇧🇩" },
               ].map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}
