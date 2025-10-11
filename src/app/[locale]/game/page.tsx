@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { Suspense, useEffect, useMemo, useState } from "react"
 import { useSession } from "next-auth/react"
 import { Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -34,10 +34,8 @@ function GamePageInner() {
   const t = useTranslations('Game')
   const leftName = (params.get("left") || t('left')).toString()
   const rightName = (params.get("right") || t('right')).toString()
-  const initialBestOf = (() => {
-    const b = Number(params.get("bestOf") || 0)
-    return [3, 5, 7].includes(b) ? (b as 3 | 5 | 7) : 5
-  })()
+  const paramBestOfRaw = useMemo(() => Number(params.get("bestOf") || 0), [params])
+  const paramBestOfValid = [3, 5, 7].includes(paramBestOfRaw) ? (paramBestOfRaw as 3 | 5 | 7) : null
   const tournamentId = params.get("tournamentId") || undefined
   const matchId = params.get("matchId") || undefined
   const [leftScore, setLeftScore] = useState(0)
@@ -47,10 +45,31 @@ function GamePageInner() {
   const [startingServer, setStartingServer] = useState<Side>("L") // alternates each set
   const [serveChosen, setServeChosen] = useState(false)
   const [history, setHistory] = useState<Snapshot[]>([])
-  const [bestOf, setBestOf] = useState<3 | 5 | 7>(initialBestOf)
+  const [bestOf, setBestOf] = useState<3 | 5 | 7>(paramBestOfValid ?? 5)
   const [matchWinner, setMatchWinner] = useState<Side | null>(null)
   const [overlayBestOf, setOverlayBestOf] = useState<3 | 5 | 7 | null>(null)
   const isGuest = status !== 'authenticated'
+
+  // If we have a tournament but no bestOf in params, fetch tournament to get its bestOf
+  const { data: tournamentData } = trpc.tournament.byId.useQuery(
+    { id: tournamentId! },
+    { enabled: !!tournamentId && !paramBestOfValid }
+  )
+
+  const presetBestOfFromTournament: 3 | 5 | 7 | null = useMemo(() => {
+    const n = tournamentData?.bestOf
+    return n && [3, 5, 7].includes(n) ? (n as 3 | 5 | 7) : null
+  }, [tournamentData])
+
+  // When tournament bestOf arrives (and param was not provided), adopt it
+  useEffect(() => {
+    if (!paramBestOfValid && presetBestOfFromTournament) {
+      setBestOf(presetBestOfFromTournament)
+    }
+  }, [paramBestOfValid, presetBestOfFromTournament])
+
+  // Require choosing bestOf only when neither URL nor tournament provides it
+  const requireBestOfSelection = !paramBestOfValid && !presetBestOfFromTournament
   const updateMatch = trpc.tournament.updateMatch.useMutation({
     onSuccess: () => {
       // navigate back to tournament page if possible
@@ -151,7 +170,7 @@ function GamePageInner() {
             <div className="rounded-xl border bg-card/95 p-6 shadow-lg text-center w-[min(92vw,28rem)]">
               <div className="text-xl md:text-2xl font-bold mb-2">{t('whoWonServe')}</div>
               <div className="text-sm text-muted-foreground mb-4">{t('chooseInitial')}</div>
-              {isGuest && (
+              {requireBestOfSelection && (
                 <div className="mb-4">
                   <div className="flex items-center justify-center gap-2">
                     {[3,5,7].map((n) => (
@@ -175,7 +194,7 @@ function GamePageInner() {
               <div className="grid grid-cols-2 gap-3">
                 <Button
                   className={"w-full"}
-                  disabled={isGuest && overlayBestOf === null}
+                  disabled={requireBestOfSelection && overlayBestOf === null}
                   onClick={() => {
                     setStartingServer("L")
                     setServeChosen(true)
@@ -186,7 +205,7 @@ function GamePageInner() {
                 <Button
                   variant="secondary"
                   className={"w-full"}
-                  disabled={isGuest && overlayBestOf === null}
+                  disabled={requireBestOfSelection && overlayBestOf === null}
                   onClick={() => {
                     setStartingServer("R")
                     setServeChosen(true)
