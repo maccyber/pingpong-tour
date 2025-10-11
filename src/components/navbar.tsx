@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, usePathname as useIntlPathname, useRouter as useIntlRouter } from "@/i18n/navigation"
-import { Plus, ChevronRight } from "lucide-react"
+import { Plus, ChevronRight, X } from "lucide-react"
 import MaterialTrophyIcon from "@/components/icons/material-trophy"
 import { Button } from "@/components/ui/button"
 import UserMenu from "@/components/user-menu"
@@ -22,6 +22,50 @@ export default function Navbar() {
   const { data: session } = useSession()
   const pathname = useIntlPathname()
   const i18nRouter = useIntlRouter()
+
+  // Central language list to keep flags/menu in sync
+  const LANGUAGES = useMemo(() => ([
+    { code: "en", label: "English", flag: "🇬🇧" },
+    { code: "es", label: "Español", flag: "🇪🇸" },
+    { code: "fr", label: "Français", flag: "🇫🇷" },
+    { code: "pt", label: "Português", flag: "🇵🇹" },
+    { code: "de", label: "Deutsch", flag: "🇩🇪" },
+    { code: "it", label: "Italiano", flag: "🇮🇹" },
+    { code: "ja", label: "日本語", flag: "🇯🇵" },
+    { code: "ko", label: "한국어", flag: "🇰🇷" },
+    { code: "tr", label: "Türkçe", flag: "🇹🇷" },
+    { code: "id", label: "Bahasa Indonesia", flag: "🇮🇩" },
+    { code: "hi", label: "हिंदी", flag: "🇮🇳" },
+    { code: "no", label: "Norsk", flag: "🇳🇴" },
+    { code: "sv", label: "Svenska", flag: "🇸🇪" },
+    { code: "zh", label: "中文", flag: "🇨🇳" },
+    { code: "ar", label: "العربية", flag: "🇸🇦" },
+    { code: "vi", label: "Tiếng Việt", flag: "🇻🇳" },
+    { code: "th", label: "ไทย", flag: "🇹🇭" },
+    { code: "pl", label: "Polski", flag: "🇵🇱" },
+    { code: "nl", label: "Nederlands", flag: "🇳🇱" },
+    { code: "bn", label: "বাংলা", flag: "🇧🇩" },
+    // New locales
+    { code: "cs", label: "Čeština", flag: "🇨🇿" },
+    { code: "hu", label: "Magyar", flag: "🇭🇺" },
+    { code: "ms", label: "Bahasa Melayu", flag: "🇲🇾" },
+    { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
+    { code: "uk", label: "Українська", flag: "🇺🇦" },
+    { code: "tl", label: "Filipino", flag: "🇵🇭" },
+    { code: "fa", label: "فارسی", flag: "🇮🇷" },
+    { code: "he", label: "עברית", flag: "🇮🇱" },
+    { code: "fi", label: "Suomi", flag: "🇫🇮" },
+    { code: "da", label: "Dansk", flag: "🇩🇰" },
+  ]), [])
+
+  const flagMap = useMemo(() => Object.fromEntries(LANGUAGES.map(l => [l.code, l.flag] as const)), [LANGUAGES])
+  const [langQuery, setLangQuery] = useState("")
+  const filteredLangs = useMemo(() => {
+    const q = langQuery.trim().toLowerCase()
+    if (!q) return LANGUAGES
+    return LANGUAGES.filter(l => l.code.includes(q) || l.label.toLowerCase().includes(q))
+  }, [LANGUAGES, langQuery])
+  const [langSheetOpen, setLangSheetOpen] = useState(false)
 
   const segments = (pathname || "/").split("?")[0].split("/").filter(Boolean)
 
@@ -98,95 +142,102 @@ export default function Navbar() {
               </Button>
             </Link>
           )}
-          {/* Language flag dropdown moved next to avatar */}
+          {/* Language picker: mobile full-screen sheet, desktop dropdown */}
+          {/* Mobile trigger */}
+          <button
+            aria-label="Language"
+            className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer sm:hidden"
+            onClick={() => setLangSheetOpen(true)}
+          >
+            <span className="text-lg">{flagMap[locale] || "🏳️"}</span>
+          </button>
+          {/* Desktop dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button aria-label="Language" className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer">
-                <span className="text-lg">
-                  {({
-                    en: "🇬🇧",
-                    es: "🇪🇸",
-                    fr: "🇫🇷",
-                    pt: "🇵🇹",
-                    de: "🇩🇪",
-                    it: "🇮🇹",
-                    ja: "🇯🇵",
-                    ko: "🇰🇷",
-                    tr: "🇹🇷",
-                    id: "🇮🇩",
-                    hi: "🇮🇳",
-                    no: "🇳🇴",
-                    sv: "🇸🇪",
-                    zh: "🇨🇳",
-                    ar: "🇸🇦",
-                    vi: "🇻🇳",
-                    th: "🇹🇭",
-                    pl: "🇵🇱",
-                    nl: "🇳🇱",
-                    bn: "🇧🇩",
-                    // New locales
-                    cs: "🇨🇿",
-                    hu: "🇭🇺",
-                    ms: "🇲🇾",
-                    el: "🇬🇷",
-                    uk: "🇺🇦",
-                    tl: "🇵🇭",
-                    fa: "🇮🇷",
-                    he: "🇮🇱",
-                    fi: "🇫🇮",
-                    da: "🇩🇰",
-                  } as Record<string, string>)[locale] || "🏳️"}
-                </span>
+              <button aria-label="Language" className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer hidden sm:flex">
+                <span className="text-lg">{flagMap[locale] || "🏳️"}</span>
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {[
-                { code: "en", label: "English", flag: "🇬🇧" },
-                { code: "es", label: "Español", flag: "🇪🇸" },
-                { code: "fr", label: "Français", flag: "🇫🇷" },
-                { code: "pt", label: "Português", flag: "🇵🇹" },
-                { code: "de", label: "Deutsch", flag: "🇩🇪" },
-                { code: "it", label: "Italiano", flag: "🇮🇹" },
-                { code: "ja", label: "日本語", flag: "🇯🇵" },
-                { code: "ko", label: "한국어", flag: "🇰🇷" },
-                { code: "tr", label: "Türkçe", flag: "🇹🇷" },
-                { code: "id", label: "Bahasa Indonesia", flag: "🇮🇩" },
-                { code: "hi", label: "हिंदी", flag: "🇮🇳" },
-                { code: "no", label: "Norsk", flag: "🇳🇴" },
-                { code: "sv", label: "Svenska", flag: "🇸🇪" },
-                { code: "zh", label: "中文", flag: "🇨🇳" },
-                { code: "ar", label: "العربية", flag: "🇸🇦" },
-                { code: "vi", label: "Tiếng Việt", flag: "🇻🇳" },
-                { code: "th", label: "ไทย", flag: "🇹🇭" },
-                { code: "pl", label: "Polski", flag: "🇵🇱" },
-                { code: "nl", label: "Nederlands", flag: "🇳🇱" },
-                { code: "bn", label: "বাংলা", flag: "🇧🇩" },
-                // New locales
-                { code: "cs", label: "Čeština", flag: "🇨🇿" },
-                { code: "hu", label: "Magyar", flag: "🇭🇺" },
-                { code: "ms", label: "Bahasa Melayu", flag: "🇲🇾" },
-                { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
-                { code: "uk", label: "Українська", flag: "🇺🇦" },
-                { code: "tl", label: "Filipino", flag: "🇵🇭" },
-                { code: "fa", label: "فارسی", flag: "🇮🇷" },
-                { code: "he", label: "עברית", flag: "🇮🇱" },
-                { code: "fi", label: "Suomi", flag: "🇫🇮" },
-                { code: "da", label: "Dansk", flag: "🇩🇰" },
-              ].map((lang) => (
-                <DropdownMenuItem
-                  key={lang.code}
-                  onSelect={() => {
-                    // Persist preference for next-intl middleware (uses NEXT_LOCALE by default)
-                    document.cookie = `NEXT_LOCALE=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
-                    i18nRouter.replace(pathname || '/', { locale: lang.code })
-                  }}
-                >
-                  <span className="mr-2">{lang.flag}</span>
-                  {lang.label}
-                </DropdownMenuItem>
-              ))}
+            <DropdownMenuContent align="end" className="w-72 p-2">
+              <div className="pb-2">
+                <input
+                  type="text"
+                  placeholder="Search language..."
+                  value={langQuery}
+                  onChange={(e) => setLangQuery(e.target.value)}
+                  className="w-full h-8 rounded-md border px-2 text-sm bg-background"
+                />
+              </div>
+              <div className="max-h-[60vh] sm:max-h-80 overflow-y-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                  {filteredLangs.map((lang) => (
+                    <DropdownMenuItem
+                      key={lang.code}
+                      onSelect={() => {
+                        document.cookie = `NEXT_LOCALE=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
+                        i18nRouter.replace(pathname || '/', { locale: lang.code })
+                      }}
+                      className="flex items-center"
+                    >
+                      <span className="mr-2">{lang.flag}</span>
+                      <span className="truncate">{lang.label}</span>
+                    </DropdownMenuItem>
+                  ))}
+                </div>
+              </div>
             </DropdownMenuContent>
           </DropdownMenu>
+          {/* Full-screen mobile language sheet */}
+          {langSheetOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-0 z-50 bg-background"
+            >
+              <div className="flex items-center justify-between px-4 py-3 border-b">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{flagMap[locale] || "🏳️"}</span>
+                  <span className="font-semibold">Language</span>
+                </div>
+                <button
+                  aria-label="Close"
+                  className="rounded-md border p-1.5"
+                  onClick={() => setLangSheetOpen(false)}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="p-4">
+                <input
+                  type="text"
+                  placeholder="Search language..."
+                  value={langQuery}
+                  onChange={(e) => setLangQuery(e.target.value)}
+                  className="w-full h-10 rounded-md border px-3 text-base"
+                />
+              </div>
+              <div className="px-2 pb-6 overflow-y-auto" style={{ maxHeight: 'calc(100svh - 112px)' }}>
+                <div className="grid grid-cols-1 gap-1">
+                  {filteredLangs.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => {
+                        document.cookie = `NEXT_LOCALE=${lang.code}; path=/; max-age=${60 * 60 * 24 * 365}`
+                        setLangSheetOpen(false)
+                        i18nRouter.replace(pathname || '/', { locale: lang.code })
+                      }}
+                      className="flex items-center gap-2 w-full text-left px-3 py-3 border-b hover:bg-accent"
+                    >
+                      <span>{lang.flag}</span>
+                      <span className="truncate">{lang.label}</span>
+                      <span className="ml-auto text-muted-foreground text-xs">{lang.code}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           <UserMenu />
         </div>
       </div>
