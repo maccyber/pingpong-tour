@@ -136,8 +136,11 @@ function GamePageInner() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="relative w-full min-h-[calc(100svh-80px)]">
+    <div className="bg-background">
+      <main
+        className="relative w-full"
+        style={{ minHeight: 'calc(100svh - var(--app-header-h, 80px))' }}
+      >
         {/* Initial serve selection overlay */}
         {!serveChosen && !matchWinner && (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-background/80 backdrop-blur">
@@ -181,36 +184,38 @@ function GamePageInner() {
             </div>
           </div>
         )}
-        {/* Top bar: set scores and names */}
+        {/* Top bar: set scores and names with Best of below */}
         <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20">
-          <div className="rounded-md border bg-card/80 backdrop-blur px-3 py-1.5 text-sm shadow-sm flex items-center gap-3">
-            <span className="font-semibold flex items-center gap-2">
-              {leftName}
-              {leftSets === Math.ceil(bestOf / 2) - 1 && (
-                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
-              )}
-            </span>
-            <span className="font-mono text-base">{leftSets}</span>
-            <span className="opacity-60">–</span>
-            <span className="font-mono text-base">{rightSets}</span>
-            <span className="font-semibold flex items-center gap-2">
-              {rightName}
-              {rightSets === Math.ceil(bestOf / 2) - 1 && (
-                <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
-              )}
-            </span>
-            <span className="opacity-60">•</span>
-            <span className="">{t('bestOf', {n: bestOf})}</span>
+          <div className="rounded-md border bg-card/80 backdrop-blur px-3 py-1.5 text-sm shadow-sm flex flex-col items-center gap-1">
+            <div className="flex items-center gap-3">
+              <span className="font-semibold flex items-center gap-2">
+                {leftName}
+                {leftSets === Math.ceil(bestOf / 2) - 1 && (
+                  <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
+                )}
+              </span>
+              <span className="font-mono text-base">{leftSets}</span>
+              <span className="opacity-60">–</span>
+              <span className="font-mono text-base">{rightSets}</span>
+              <span className="font-semibold flex items-center gap-2">
+                {rightName}
+                {rightSets === Math.ceil(bestOf / 2) - 1 && (
+                  <span className="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">{t('matchPoint')}</span>
+                )}
+              </span>
+            </div>
+            <div className="text-[11px] leading-none text-muted-foreground">
+              {t('bestOf', { n: bestOf })}
+            </div>
           </div>
         </div>
         {/* Bottom controls: serve indicator (mobile) + undo */}
         <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-6 z-20">
           <div className="pointer-events-auto flex items-center gap-3 bg-card/70 backdrop-blur rounded-md border p-2 shadow-sm">
-            {/* Mobile serve indicator: larger and at bottom to avoid overlap */}
+            {/* Mobile serve indicator (bottom, mobile only) */}
             {serveChosen && (
               <div className="flex items-center gap-2 md:hidden">
-                <span className="inline-flex items-center gap-2 rounded-full bg-black text-white px-3 py-1.5 text-sm font-medium">
-                  <span className="inline-block size-3.5 rounded-full bg-white" />
+                <span className="inline-flex items-center rounded-full bg-black text-white px-3 py-1.5 text-sm font-medium">
                   {t('serveColon')} {server === "L" ? leftName : rightName}
                 </span>
               </div>
@@ -232,7 +237,10 @@ function GamePageInner() {
         <div className="absolute inset-y-0 left-1/2 w-px bg-border z-10 pointer-events-none" />
 
         {/* Play field */}
-        <div className="flex w-full min-h-[calc(100svh-80px)]">
+        <div
+          className="flex w-full"
+          style={{ minHeight: 'calc(100svh - var(--app-header-h, 80px))' }}
+        >
           {/* Left half */}
           <button
             type="button"
@@ -256,7 +264,7 @@ function GamePageInner() {
               </span>
             </div>
             {/* Left name (overlay bottom) */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-foreground/80 text-lg md:text-xl font-semibold">
+            <div className="absolute bottom-16 md:bottom-3 left-1/2 -translate-x-1/2 text-foreground/80 text-lg md:text-xl font-semibold">
               {leftName}
             </div>
           </button>
@@ -284,7 +292,7 @@ function GamePageInner() {
               </span>
             </div>
             {/* Right name (overlay bottom) */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-foreground/80 text-lg md:text-xl font-semibold">
+            <div className="absolute bottom-16 md:bottom-3 left-1/2 -translate-x-1/2 text-foreground/80 text-lg md:text-xl font-semibold">
               {rightName}
             </div>
           </button>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from 'react'
 import { Link, usePathname as useIntlPathname, useRouter as useIntlRouter } from "@/i18n/navigation"
 import { Plus, ChevronRight } from "lucide-react"
 import MaterialTrophyIcon from "@/components/icons/material-trophy"
@@ -42,8 +43,25 @@ export default function Navbar() {
     return pretty
   }
 
+  const headerRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const setVar = () => {
+      const h = el.offsetHeight || 80
+      document.documentElement.style.setProperty('--app-header-h', `${h}px`)
+    }
+    setVar()
+    window.addEventListener('resize', setVar)
+    return () => window.removeEventListener('resize', setVar)
+  }, [])
+
   return (
-    <header className="border-b bg-card">
+    <header
+      className="border-b bg-card"
+      ref={headerRef}
+    >
       {/* Top row: logo/title on left, actions on right */}
       <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
