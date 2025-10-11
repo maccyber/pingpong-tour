@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratuito",
     "freeTagline": "Tornei, giocatori e partite illimitati.",
-    "signInBanner": "Accedi per registrare un torneo gratuito — con un clic."
+    "signInBanner": "Accedi per registrare un torneo gratuito — con un clic.",
+    "gameCardDescription": "Contatore punti rapido. Tieni punteggio, set e servizio."
   },
   "Dashboard": {
     "tournaments": "Tornei",

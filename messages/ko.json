@@ -26,7 +26,8 @@
   "Home": {
     "free": "무료",
     "freeTagline": "무제한 토너먼트, 선수, 경기.",
-    "signInBanner": "무료 토너먼트를 등록하려면 로그인하세요 — 원클릭."
+    "signInBanner": "무료 토너먼트를 등록하려면 로그인하세요 — 원클릭.",
+    "gameCardDescription": "빠른 점수 추적기. 점수, 세트, 서브를 기록하세요."
   },
   "Dashboard": {
     "tournaments": "토너먼트",

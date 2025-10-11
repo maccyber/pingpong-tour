@@ -26,7 +26,8 @@
   "Home": {
     "free": "Free",
     "freeTagline": "Unlimited tournaments, players, and matches.",
-    "signInBanner": "Sign in to register a free tournament — one click."
+    "signInBanner": "Sign in to register a free tournament — one click.",
+    "gameCardDescription": "Quick points tracker. Keep score, track sets and serve."
   },
   "Dashboard": {
     "tournaments": "Tournaments",

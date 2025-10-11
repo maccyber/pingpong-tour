@@ -26,7 +26,8 @@
   "Home": {
     "free": "Kostenlos",
     "freeTagline": "Unbegrenzte Turniere, Spieler und Spiele.",
-    "signInBanner": "Melde dich an, um ein kostenloses Turnier zu registrieren — mit einem Klick."
+    "signInBanner": "Melde dich an, um ein kostenloses Turnier zu registrieren — mit einem Klick.",
+    "gameCardDescription": "Schneller Punkte-Tracker. Punkte zählen, Sätze und Aufschlag verfolgen."
   },
   "Dashboard": {
     "tournaments": "Turniere",

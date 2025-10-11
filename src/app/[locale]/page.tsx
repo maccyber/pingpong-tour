@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { Plus, Trophy, Users, Calendar } from "lucide-react"
+import { Plus, Trophy, Users, Calendar, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -52,6 +52,47 @@ export default function DashboardPage() {
             <span className="text-muted-foreground">{t("Home.freeTagline")}</span>
           </div>
         </div>
+        {/* Quick Game Card */}
+        <div className="mb-8">
+          <Link href="/game" aria-label={t("Nav.game")}>
+            <Card className="cursor-pointer group relative overflow-hidden">
+              <CardContent className="p-0">
+                <div className="relative h-44 md:h-60">
+                  {/* Vertical split like in game */}
+                  <div className="absolute inset-y-0 left-1/2 w-px bg-border pointer-events-none" />
+
+                  {/* Score preview */}
+                  <div className="grid grid-cols-2 h-full">
+                    <div className="flex items-center justify-center">
+                      <span className="font-bold leading-none text-foreground/90 text-7xl md:text-8xl">0</span>
+                    </div>
+                    <div className="flex items-center justify-center">
+                      <span className="font-bold leading-none text-foreground/90 text-7xl md:text-8xl">0</span>
+                    </div>
+                  </div>
+
+                  {/* Center play button */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/90 flex items-center justify-center shadow-md transition-all duration-200 ease-out group-hover:scale-110 group-hover:shadow-lg group-hover:bg-black">
+                      <Play className="w-6 h-6 md:w-7 md:h-7 text-white transition-opacity duration-200 group-hover:opacity-95" />
+                    </div>
+                  </div>
+
+                  {/* Labels */}
+                  <div className="absolute left-3 bottom-3 md:left-4 md:bottom-4">
+                    <div className="text-base md:text-xl font-bold text-foreground">
+                      {t("MatchModal.startGame")}
+                    </div>
+                    <div className="text-xs md:text-sm text-muted-foreground max-w-[28rem]">
+                      {t("Home.gameCardDescription")}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           {[{

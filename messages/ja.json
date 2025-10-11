@@ -26,7 +26,8 @@
   "Home": {
     "free": "無料",
     "freeTagline": "無制限のトーナメント、プレイヤー、試合。",
-    "signInBanner": "無料のトーナメントを登録するにはサインイン — ワンクリック。"
+    "signInBanner": "無料のトーナメントを登録するにはサインイン — ワンクリック。",
+    "gameCardDescription": "簡易ポイントトラッカー。スコア、セット、サーブを記録。"
   },
   "Dashboard": {
     "tournaments": "トーナメント",

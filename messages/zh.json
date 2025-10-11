@@ -26,7 +26,8 @@
   "Home": {
     "free": "免费",
     "freeTagline": "无限制的锦标赛、选手和比赛。",
-    "signInBanner": "登录即可注册免费的锦标赛 — 一键完成。"
+    "signInBanner": "登录即可注册免费的锦标赛 — 一键完成。",
+    "gameCardDescription": "快速计分器。记录得分、局数和发球。"
   },
   "Dashboard": {
     "tournaments": "锦标赛",

@@ -26,7 +26,8 @@
   "Home": {
     "free": "Ücretsiz",
     "freeTagline": "Sınırsız turnuva, oyuncu ve maç.",
-    "signInBanner": "Ücretsiz bir turnuva kaydetmek için giriş yapın — tek tıkla."
+    "signInBanner": "Ücretsiz bir turnuva kaydetmek için giriş yapın — tek tıkla.",
+    "gameCardDescription": "Hızlı puan takipçisi. Skoru, setleri ve servisi takip edin."
   },
   "Dashboard": {
     "tournaments": "Turnuvalar",

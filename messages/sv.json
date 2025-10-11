@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratis",
     "freeTagline": "Obegränsade turneringar, spelare och matcher.",
-    "signInBanner": "Logga in för att registrera en gratis turnering — med ett klick."
+    "signInBanner": "Logga in för att registrera en gratis turnering — med ett klick.",
+    "gameCardDescription": "Snabb poängräknare. Håll koll på poäng, set och serve."
   },
   "Dashboard": {
     "tournaments": "Turneringar",

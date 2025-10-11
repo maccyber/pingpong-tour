@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratis",
     "freeTagline": "Turnamen, pemain, dan pertandingan tanpa batas.",
-    "signInBanner": "Masuk untuk mendaftarkan turnamen gratis — sekali klik."
+    "signInBanner": "Masuk untuk mendaftarkan turnamen gratis — sekali klik.",
+    "gameCardDescription": "Pelacak poin cepat. Catat skor, set, dan servis."
   },
   "Dashboard": {
     "tournaments": "Turnamen",

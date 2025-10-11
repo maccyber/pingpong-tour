@@ -26,7 +26,8 @@
   "Home": {
     "free": "Bezpłatnie",
     "freeTagline": "Nieograniczona liczba turniejów, graczy i meczów.",
-    "signInBanner": "Zaloguj się, aby zarejestrować darmowy turniej — jednym kliknięciem."
+    "signInBanner": "Zaloguj się, aby zarejestrować darmowy turniej — jednym kliknięciem.",
+    "gameCardDescription": "Szybki licznik punktów. Licz punkty, sety i serwisy."
   },
   "Dashboard": {
     "tournaments": "Turnieje",

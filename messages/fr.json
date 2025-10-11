@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratuit",
     "freeTagline": "Tournois, joueurs et matchs illimités.",
-    "signInBanner": "Connectez-vous pour enregistrer un tournoi gratuit — en un clic."
+    "signInBanner": "Connectez-vous pour enregistrer un tournoi gratuit — en un clic.",
+    "gameCardDescription": "Suivi rapide des points. Comptez, gérez les sets et le service."
   },
   "Dashboard": {
     "tournaments": "Tournois",

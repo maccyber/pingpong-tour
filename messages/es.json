@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratis",
     "freeTagline": "Torneos, jugadores y partidos ilimitados.",
-    "signInBanner": "Inicia sesión para registrar un torneo gratis — un clic."
+    "signInBanner": "Inicia sesión para registrar un torneo gratis — un clic.",
+    "gameCardDescription": "Marcador rápido. Lleva los puntos, sets y saque."
   },
   "Dashboard": {
     "tournaments": "Torneos",

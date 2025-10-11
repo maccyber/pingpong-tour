@@ -26,7 +26,8 @@
   "Home": {
     "free": "Gratis",
     "freeTagline": "Onbeperkte toernooien, spelers en wedstrijden.",
-    "signInBanner": "Log in om een gratis toernooi te registreren — één klik."
+    "signInBanner": "Log in om een gratis toernooi te registreren — één klik.",
+    "gameCardDescription": "Snelle puntenteller. Houd punten, sets en service bij."
   },
   "Dashboard": {
     "tournaments": "Toernooien",

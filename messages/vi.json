@@ -26,7 +26,8 @@
   "Home": {
     "free": "Miễn phí",
     "freeTagline": "Không giới hạn giải đấu, người chơi và trận đấu.",
-    "signInBanner": "Đăng nhập để đăng ký giải đấu miễn phí — chỉ một cú nhấp."
+    "signInBanner": "Đăng nhập để đăng ký giải đấu miễn phí — chỉ một cú nhấp.",
+    "gameCardDescription": "Trình theo dõi điểm nhanh. Ghi điểm, set và giao bóng."
   },
   "Dashboard": {
     "tournaments": "Giải đấu",
