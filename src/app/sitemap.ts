@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/tournaments',
-    '/tournaments/new',
     '/game',
     '/rules',
     '/tos',
