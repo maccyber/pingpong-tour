@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 export default function DashboardPage() {
   const t = useTranslations()
   const locale = useLocale()
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
   const { data, isLoading } = trpc.tournament.list.useQuery()
   const tournaments: Tournament[] = Array.isArray(data) ? data : []
 
@@ -32,8 +32,8 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-background">
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        {/* Sign-in banner for guests */}
-        {!session && (
+        {/* Sign-in banner for guests; avoid flash during loading */}
+        {status === 'unauthenticated' && (
           <div className="mb-6">
             <div className="w-full rounded-md border border-primary/20 bg-primary/5 px-4 py-3 flex items-center justify-between gap-4">
               <p className="text-sm">
