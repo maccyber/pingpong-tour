@@ -5,7 +5,9 @@
     "tournaments": "토너먼트",
     "home": "홈",
     "subtitle": "탁구 토너먼트 관리자",
-    "newTournament": "새 토너먼트"
+    "newTournament": "새 토너먼트",
+    "language": "언어",
+    "searchLanguage": "언어 검색..."
   },
   "Setup": {
     "title": "설정 완료",

@@ -5,7 +5,9 @@
     "tournaments": "Giải đấu",
     "home": "Trang chủ",
     "subtitle": "Trình quản lý giải đấu bóng bàn",
-    "newTournament": "Giải đấu mới"
+    "newTournament": "Giải đấu mới",
+    "language": "Ngôn ngữ",
+    "searchLanguage": "Tìm ngôn ngữ..."
   },
   "Setup": {
     "title": "Hoàn tất thiết lập",
@@ -75,7 +77,10 @@
     "matches": "Trận đấu",
     "progress": "Tiến độ",
     "round": "Vòng đấu",
-    "tabs": { "bracket": "Sơ đồ", "standings": "Bảng xếp hạng" },
+    "tabs": {
+      "bracket": "Sơ đồ",
+      "standings": "Bảng xếp hạng"
+    },
     "notFoundTitle": "Không tìm thấy giải đấu",
     "notFoundSubtitle": "Giải đấu này không tồn tại hoặc đã bị xóa.",
     "delete": "Xóa",

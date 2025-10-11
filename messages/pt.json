@@ -5,7 +5,9 @@
     "tournaments": "Torneios",
     "home": "Início",
     "subtitle": "Gerenciador de Torneios de Tênis de Mesa",
-    "newTournament": "Novo Torneio"
+    "newTournament": "Novo Torneio",
+    "language": "Idioma",
+    "searchLanguage": "Pesquisar idioma..."
   },
   "Setup": {
     "title": "Concluir configuração",

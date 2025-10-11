@@ -5,7 +5,9 @@
     "tournaments": "トーナメント",
     "home": "ホーム",
     "subtitle": "卓球トーナメントマネージャー",
-    "newTournament": "新しいトーナメント"
+    "newTournament": "新しいトーナメント",
+    "language": "言語",
+    "searchLanguage": "言語を検索..."
   },
   "Setup": {
     "title": "セットアップを完了",

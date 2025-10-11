@@ -5,7 +5,9 @@
     "tournaments": "البطولات",
     "home": "الرئيسية",
     "subtitle": "مدير بطولة تنس الطاولة",
-    "newTournament": "بطولة جديدة"
+    "newTournament": "بطولة جديدة",
+    "language": "اللغة",
+    "searchLanguage": "ابحث عن لغة..."
   },
   "Setup": {
     "title": "إكمال الإعداد",

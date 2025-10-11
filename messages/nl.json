@@ -5,7 +5,9 @@
     "tournaments": "Toernooien",
     "home": "Home",
     "subtitle": "Tafeltennistoernooi Beheerder",
-    "newTournament": "Nieuw Toernooi"
+    "newTournament": "Nieuw Toernooi",
+    "language": "Taal",
+    "searchLanguage": "Taal zoeken..."
   },
   "Setup": {
     "title": "Voltooi Instellingen",
@@ -75,7 +77,10 @@
     "matches": "Wedstrijden",
     "progress": "Voortgang",
     "round": "Ronde",
-    "tabs": { "bracket": "Schema", "standings": "Standen" },
+    "tabs": {
+      "bracket": "Schema",
+      "standings": "Standen"
+    },
     "notFoundTitle": "Toernooi niet gevonden",
     "notFoundSubtitle": "Dit toernooi bestaat niet of is verwijderd.",
     "delete": "Verwijderen",

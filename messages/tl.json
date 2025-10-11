@@ -5,7 +5,9 @@
     "tournaments": "Mga Torneo",
     "home": "Home",
     "subtitle": "Tagapamahala ng Torneo sa Ping Pong",
-    "newTournament": "Bagong Torneo"
+    "newTournament": "Bagong Torneo",
+    "language": "Wika",
+    "searchLanguage": "Maghanap ng wika..."
   },
   "Setup": {
     "title": "Kumpletuhin ang Setup",
@@ -75,7 +77,10 @@
     "matches": "Mga Laban",
     "progress": "Progreso",
     "round": "Round",
-    "tabs": { "bracket": "Bracket", "standings": "Mga Ranggo" },
+    "tabs": {
+      "bracket": "Bracket",
+      "standings": "Mga Ranggo"
+    },
     "notFoundTitle": "Hindi natagpuan ang torneo",
     "notFoundSubtitle": "Ang torneyong ito ay wala o natanggal na.",
     "delete": "Burahin",

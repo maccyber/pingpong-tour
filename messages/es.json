@@ -5,7 +5,9 @@
     "tournaments": "Torneos",
     "home": "Inicio",
     "subtitle": "Administrador de Torneos de Tenis de Mesa",
-    "newTournament": "Nuevo Torneo"
+    "newTournament": "Nuevo Torneo",
+    "language": "Idioma",
+    "searchLanguage": "Buscar idioma..."
   },
   "Setup": {
     "title": "Completar configuración",
@@ -75,7 +77,10 @@
     "matches": "Partidos",
     "progress": "Progreso",
     "round": "Ronda",
-    "tabs": { "bracket": "Cuadro", "standings": "Clasificación" },
+    "tabs": {
+      "bracket": "Cuadro",
+      "standings": "Clasificación"
+    },
     "notFoundTitle": "Torneo no encontrado",
     "notFoundSubtitle": "Este torneo no existe o ha sido eliminado.",
     "delete": "Eliminar",

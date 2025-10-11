@@ -5,7 +5,9 @@
     "tournaments": "Turniere",
     "home": "Startseite",
     "subtitle": "Tischtennis-Turnierverwaltung",
-    "newTournament": "Neues Turnier"
+    "newTournament": "Neues Turnier",
+    "language": "Sprache",
+    "searchLanguage": "Sprache suchen..."
   },
   "Setup": {
     "title": "Einrichtung abschließen",

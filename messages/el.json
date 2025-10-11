@@ -5,7 +5,9 @@
     "tournaments": "Τουρνουά",
     "home": "Αρχική",
     "subtitle": "Διαχειριστής Τουρνουά Επιτραπέζιας Αντισφαίρισης",
-    "newTournament": "Νέο Τουρνουά"
+    "newTournament": "Νέο Τουρνουά",
+    "language": "Γλώσσα",
+    "searchLanguage": "Αναζήτηση γλώσσας..."
   },
   "Setup": {
     "title": "Ολοκλήρωση Ρύθμισης",
@@ -75,7 +77,10 @@
     "matches": "Αγώνες",
     "progress": "Πρόοδος",
     "round": "Γύρος",
-    "tabs": { "bracket": "Πλέγμα", "standings": "Κατάταξη" },
+    "tabs": {
+      "bracket": "Πλέγμα",
+      "standings": "Κατάταξη"
+    },
     "notFoundTitle": "Το τουρνουά δεν βρέθηκε",
     "notFoundSubtitle": "Αυτό το τουρνουά δεν υπάρχει ή έχει διαγραφεί.",
     "delete": "Διαγραφή",

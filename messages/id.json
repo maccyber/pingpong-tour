@@ -5,7 +5,9 @@
     "tournaments": "Turnamen",
     "home": "Beranda",
     "subtitle": "Manajer Turnamen Tenis Meja",
-    "newTournament": "Turnamen Baru"
+    "newTournament": "Turnamen Baru",
+    "language": "Bahasa",
+    "searchLanguage": "Cari bahasa..."
   },
   "Setup": {
     "title": "Selesaikan pengaturan",

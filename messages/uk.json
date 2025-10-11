@@ -5,7 +5,9 @@
     "tournaments": "Турніри",
     "home": "Головна",
     "subtitle": "Менеджер турнірів з настільного тенісу",
-    "newTournament": "Новий турнір"
+    "newTournament": "Новий турнір",
+    "language": "Мова",
+    "searchLanguage": "Пошук мови..."
   },
   "Setup": {
     "title": "Завершення налаштування",
@@ -75,7 +77,10 @@
     "matches": "Матчі",
     "progress": "Прогрес",
     "round": "Раунд",
-    "tabs": { "bracket": "Сітка", "standings": "Таблиця" },
+    "tabs": {
+      "bracket": "Сітка",
+      "standings": "Таблиця"
+    },
     "notFoundTitle": "Турнір не знайдено",
     "notFoundSubtitle": "Цей турнір не існує або був видалений.",
     "delete": "Видалити",

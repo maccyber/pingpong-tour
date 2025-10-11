@@ -5,7 +5,9 @@
     "tournaments": "টুর্নামেন্ট",
     "home": "হোম",
     "subtitle": "টেবিল টেনিস টুর্নামেন্ট ম্যানেজার",
-    "newTournament": "নতুন টুর্নামেন্ট"
+    "newTournament": "নতুন টুর্নামেন্ট",
+    "language": "ভাষা",
+    "searchLanguage": "ভাষা অনুসন্ধান করুন..."
   },
   "Setup": {
     "title": "সেটআপ সম্পূর্ণ করুন",
@@ -75,7 +77,10 @@
     "matches": "ম্যাচ",
     "progress": "অগ্রগতি",
     "round": "রাউন্ড",
-    "tabs": { "bracket": "ড্র", "standings": "অবস্থান" },
+    "tabs": {
+      "bracket": "ড্র",
+      "standings": "অবস্থান"
+    },
     "notFoundTitle": "টুর্নামেন্ট পাওয়া যায়নি",
     "notFoundSubtitle": "এই টুর্নামেন্টটি অস্তিত্ব নেই বা মুছে ফেলা হয়েছে।",
     "delete": "মুছে ফেলুন",

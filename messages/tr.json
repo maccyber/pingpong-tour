@@ -5,7 +5,9 @@
     "tournaments": "Turnuvalar",
     "home": "Ana Sayfa",
     "subtitle": "Masa Tenisi Turnuva Yöneticisi",
-    "newTournament": "Yeni Turnuva"
+    "newTournament": "Yeni Turnuva",
+    "language": "Dil",
+    "searchLanguage": "Dil ara..."
   },
   "Setup": {
     "title": "Kurulumu tamamla",

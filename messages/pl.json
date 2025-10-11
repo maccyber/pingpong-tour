@@ -5,7 +5,9 @@
     "tournaments": "Turnieje",
     "home": "Strona główna",
     "subtitle": "Menedżer turniejów tenisa stołowego",
-    "newTournament": "Nowy turniej"
+    "newTournament": "Nowy turniej",
+    "language": "Język",
+    "searchLanguage": "Szukaj języka..."
   },
   "Setup": {
     "title": "Ukończ konfigurację",
@@ -75,7 +77,10 @@
     "matches": "Mecze",
     "progress": "Postęp",
     "round": "Runda",
-    "tabs": { "bracket": "Drabinka", "standings": "Tabela wyników" },
+    "tabs": {
+      "bracket": "Drabinka",
+      "standings": "Tabela wyników"
+    },
     "notFoundTitle": "Turniej nie znaleziony",
     "notFoundSubtitle": "Ten turniej nie istnieje lub został usunięty.",
     "delete": "Usuń",

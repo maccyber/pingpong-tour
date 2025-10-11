@@ -5,7 +5,9 @@
     "tournaments": "锦标赛",
     "home": "首页",
     "subtitle": "乒乓球锦标赛管理器",
-    "newTournament": "新建锦标赛"
+    "newTournament": "新建锦标赛",
+    "language": "语言",
+    "searchLanguage": "搜索语言..."
   },
   "Setup": {
     "title": "完成设置",
@@ -75,7 +77,10 @@
     "matches": "比赛",
     "progress": "进度",
     "round": "轮次",
-    "tabs": { "bracket": "赛程图", "standings": "排名" },
+    "tabs": {
+      "bracket": "赛程图",
+      "standings": "排名"
+    },
     "notFoundTitle": "未找到锦标赛",
     "notFoundSubtitle": "该锦标赛不存在或已被删除。",
     "delete": "删除",

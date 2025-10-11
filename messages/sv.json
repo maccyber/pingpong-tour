@@ -5,7 +5,9 @@
     "tournaments": "Turneringar",
     "home": "Hem",
     "subtitle": "Bordtennisturneringshanterare",
-    "newTournament": "Ny Turnering"
+    "newTournament": "Ny Turnering",
+    "language": "Språk",
+    "searchLanguage": "Sök språk..."
   },
   "Setup": {
     "title": "Slutför inställning",
@@ -75,7 +77,10 @@
     "matches": "Matcher",
     "progress": "Framsteg",
     "round": "Omgång",
-    "tabs": { "bracket": "Träd", "standings": "Tabell" },
+    "tabs": {
+      "bracket": "Träd",
+      "standings": "Tabell"
+    },
     "notFoundTitle": "Turnering hittades inte",
     "notFoundSubtitle": "Denna turnering finns inte eller har tagits bort.",
     "delete": "Radera",

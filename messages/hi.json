@@ -5,7 +5,9 @@
     "tournaments": "टूर्नामेंट",
     "home": "मुख्य पृष्ठ",
     "subtitle": "टेबल टेनिस टूर्नामेंट मैनेजर",
-    "newTournament": "नया टूर्नामेंट"
+    "newTournament": "नया टूर्नामेंट",
+    "language": "भाषा",
+    "searchLanguage": "भाषा खोजें..."
   },
   "Setup": {
     "title": "सेटअप पूरा करें",
@@ -75,7 +77,10 @@
     "matches": "मैच",
     "progress": "प्रगति",
     "round": "राउंड",
-    "tabs": { "bracket": "ब्रैकेट", "standings": "रैंकिंग" },
+    "tabs": {
+      "bracket": "ब्रैकेट",
+      "standings": "रैंकिंग"
+    },
     "notFoundTitle": "टूर्नामेंट नहीं मिला",
     "notFoundSubtitle": "यह टूर्नामेंट मौजूद नहीं है या हटा दिया गया है।",
     "delete": "हटाएँ",

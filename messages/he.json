@@ -5,7 +5,9 @@
     "tournaments": "טורנירים",
     "home": "בית",
     "subtitle": "מנהל טורנירי פינג פונג",
-    "newTournament": "טורניר חדש"
+    "newTournament": "טורניר חדש",
+    "language": "שפה",
+    "searchLanguage": "חיפוש שפה..."
   },
   "Setup": {
     "title": "השלם הגדרה",
@@ -75,7 +77,10 @@
     "matches": "משחקים",
     "progress": "התקדמות",
     "round": "סיבוב",
-    "tabs": { "bracket": "סכמה", "standings": "דירוגים" },
+    "tabs": {
+      "bracket": "סכמה",
+      "standings": "דירוגים"
+    },
     "notFoundTitle": "הטורניר לא נמצא",
     "notFoundSubtitle": "הטורניר הזה לא קיים או נמחק.",
     "delete": "מחק",

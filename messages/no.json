@@ -5,7 +5,9 @@
     "tournaments": "Turneringer",
     "home": "Hjem",
     "subtitle": "Bordtennis Turneringadministrator",
-    "newTournament": "Ny Turnering"
+    "newTournament": "Ny Turnering",
+    "language": "Språk",
+    "searchLanguage": "Søk etter språk..."
   },
   "Setup": {
     "title": "Fullfør oppsett",
@@ -75,7 +77,10 @@
     "matches": "Kamper",
     "progress": "Fremdrift",
     "round": "Runde",
-    "tabs": { "bracket": "Trekning", "standings": "Tabell" },
+    "tabs": {
+      "bracket": "Trekning",
+      "standings": "Tabell"
+    },
     "notFoundTitle": "Turnering ikke funnet",
     "notFoundSubtitle": "Denne turneringen finnes ikke eller er slettet.",
     "delete": "Slett",

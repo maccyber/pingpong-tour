@@ -5,7 +5,9 @@
     "tournaments": "Versenyek",
     "home": "Kezdőlap",
     "subtitle": "Asztalitenisz versenykezelő",
-    "newTournament": "Új verseny"
+    "newTournament": "Új verseny",
+    "language": "Nyelv",
+    "searchLanguage": "Nyelv keresése..."
   },
   "Setup": {
     "title": "Beállítás befejezése",
@@ -75,7 +77,10 @@
     "matches": "Meccsek",
     "progress": "Folyamat",
     "round": "Forduló",
-    "tabs": { "bracket": "Ágrajz", "standings": "Eredménytábla" },
+    "tabs": {
+      "bracket": "Ágrajz",
+      "standings": "Eredménytábla"
+    },
     "notFoundTitle": "A verseny nem található",
     "notFoundSubtitle": "Ez a verseny nem létezik vagy törölték.",
     "delete": "Törlés",

@@ -145,7 +145,7 @@ export default function Navbar() {
           {/* Language picker: mobile full-screen sheet, desktop dropdown */}
           {/* Mobile trigger */}
           <button
-            aria-label="Language"
+            aria-label={t('language')}
             className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer sm:hidden"
             onClick={() => setLangSheetOpen(true)}
           >
@@ -154,7 +154,7 @@ export default function Navbar() {
           {/* Desktop dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button aria-label="Language" className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer hidden sm:flex">
+              <button aria-label={t('language')} className="rounded-full w-9 h-9 border flex items-center justify-center bg-card cursor-pointer hidden sm:flex">
                 <span className="text-lg">{flagMap[locale] || "🏳️"}</span>
               </button>
             </DropdownMenuTrigger>
@@ -162,7 +162,7 @@ export default function Navbar() {
               <div className="pb-2">
                 <input
                   type="text"
-                  placeholder="Search language..."
+                  placeholder={t('searchLanguage')}
                   value={langQuery}
                   onChange={(e) => setLangQuery(e.target.value)}
                   className="w-full h-8 rounded-md border px-2 text-sm bg-background"
@@ -197,7 +197,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between px-4 py-3 border-b">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{flagMap[locale] || "🏳️"}</span>
-                  <span className="font-semibold">Language</span>
+                  <span className="font-semibold">{t('language')}</span>
                 </div>
                 <button
                   aria-label="Close"
@@ -210,7 +210,7 @@ export default function Navbar() {
               <div className="p-4">
                 <input
                   type="text"
-                  placeholder="Search language..."
+                  placeholder={t('searchLanguage')}
                   value={langQuery}
                   onChange={(e) => setLangQuery(e.target.value)}
                   className="w-full h-10 rounded-md border px-3 text-base"

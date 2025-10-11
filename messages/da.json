@@ -5,7 +5,9 @@
     "tournaments": "Turneringer",
     "home": "Hjem",
     "subtitle": "Bordtennis turneringsadministrator",
-    "newTournament": "Ny turnering"
+    "newTournament": "Ny turnering",
+    "language": "Sprog",
+    "searchLanguage": "Søg efter sprog..."
   },
   "Setup": {
     "title": "Fuldfør opsætning",
@@ -75,7 +77,10 @@
     "matches": "Kampe",
     "progress": "Fremskridt",
     "round": "Runde",
-    "tabs": { "bracket": "Turneringstræ", "standings": "Stillinger" },
+    "tabs": {
+      "bracket": "Turneringstræ",
+      "standings": "Stillinger"
+    },
     "notFoundTitle": "Turnering ikke fundet",
     "notFoundSubtitle": "Denne turnering eksisterer ikke eller er blevet slettet.",
     "delete": "Slet",

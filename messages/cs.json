@@ -5,7 +5,9 @@
     "tournaments": "Turnaje",
     "home": "Domů",
     "subtitle": "Správce turnajů ve stolním tenise",
-    "newTournament": "Nový turnaj"
+    "newTournament": "Nový turnaj",
+    "language": "Jazyk",
+    "searchLanguage": "Hledat jazyk..."
   },
   "Setup": {
     "title": "Dokončit nastavení",
@@ -75,7 +77,10 @@
     "matches": "Zápasy",
     "progress": "Průběh",
     "round": "Kolo",
-    "tabs": { "bracket": "Pavouk", "standings": "Pořadí" },
+    "tabs": {
+      "bracket": "Pavouk",
+      "standings": "Pořadí"
+    },
     "notFoundTitle": "Turnaj nenalezen",
     "notFoundSubtitle": "Tento turnaj neexistuje nebo byl odstraněn.",
     "delete": "Smazat",

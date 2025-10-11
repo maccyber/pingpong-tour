@@ -5,7 +5,9 @@
     "tournaments": "Tournois",
     "home": "Accueil",
     "subtitle": "Gestionnaire de tournois de tennis de table",
-    "newTournament": "Nouveau tournoi"
+    "newTournament": "Nouveau tournoi",
+    "language": "Langue",
+    "searchLanguage": "Rechercher une langue..."
   },
   "Setup": {
     "title": "Finaliser la configuration",

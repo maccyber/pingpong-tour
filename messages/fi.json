@@ -5,7 +5,9 @@
     "tournaments": "Turnaukset",
     "home": "Etusivu",
     "subtitle": "Pöytätennisturnausten hallinta",
-    "newTournament": "Uusi turnaus"
+    "newTournament": "Uusi turnaus",
+    "language": "Kieli",
+    "searchLanguage": "Hae kieltä..."
   },
   "Setup": {
     "title": "Viimeistele asetukset",
@@ -75,7 +77,10 @@
     "matches": "Ottelut",
     "progress": "Edistyminen",
     "round": "Kierros",
-    "tabs": { "bracket": "Kaavio", "standings": "Tulokset" },
+    "tabs": {
+      "bracket": "Kaavio",
+      "standings": "Tulokset"
+    },
     "notFoundTitle": "Turnausta ei löytynyt",
     "notFoundSubtitle": "Tätä turnausta ei ole olemassa tai se on poistettu.",
     "delete": "Poista",

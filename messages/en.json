@@ -5,7 +5,9 @@
     "tournaments": "Tournaments",
     "home": "Home",
     "subtitle": "Table Tennis Tournament Manager",
-    "newTournament": "New Tournament"
+    "newTournament": "New Tournament",
+    "language": "Language",
+    "searchLanguage": "Search language..."
   },
   "Setup": {
     "title": "Complete Setup",
@@ -43,8 +45,7 @@
   },
   "HomePage": {
     "title": "Hello world!"
-  }
-  ,
+  },
   "UserMenu": {
     "signIn": "Sign in",
     "signOut": "Sign out",
@@ -76,7 +77,10 @@
     "matches": "Matches",
     "progress": "Progress",
     "round": "Round",
-    "tabs": { "bracket": "Bracket", "standings": "Standings" },
+    "tabs": {
+      "bracket": "Bracket",
+      "standings": "Standings"
+    },
     "notFoundTitle": "Tournament not found",
     "notFoundSubtitle": "This tournament doesn't exist or has been deleted.",
     "delete": "Delete",
@@ -146,8 +150,7 @@
     "seedNumber": "Seed number (1 = best)",
     "seedPlaceholder": "e.g. 12",
     "playersAdded": "{count} {count, plural, one {Player} other {Players}} Added"
-  }
-  ,
+  },
   "Game": {
     "whoWonServe": "Who won the serve?",
     "chooseInitial": "Choose the initial server to start the match",

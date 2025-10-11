@@ -5,7 +5,9 @@
     "tournaments": "تورنمنت‌ها",
     "home": "خانه",
     "subtitle": "مدیریت تورنمنت پینگ‌پنگ",
-    "newTournament": "تورمنت جدید"
+    "newTournament": "تورمنت جدید",
+    "language": "زبان",
+    "searchLanguage": "جستجوی زبان..."
   },
   "Setup": {
     "title": "تکمیل تنظیمات",
@@ -75,7 +77,10 @@
     "matches": "مسابقات",
     "progress": "پیشرفت",
     "round": "دور",
-    "tabs": { "bracket": "جدول", "standings": "رده‌بندی" },
+    "tabs": {
+      "bracket": "جدول",
+      "standings": "رده‌بندی"
+    },
     "notFoundTitle": "تورنمنت پیدا نشد",
     "notFoundSubtitle": "این تورنمنت وجود ندارد یا حذف شده است.",
     "delete": "حذف",
