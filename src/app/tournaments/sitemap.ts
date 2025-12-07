@@ -10,12 +10,10 @@ export async function generateSitemaps() {
   return Array.from({ length: sitemaps }).map((_, i) => ({ id: i }))
 }
 
-export default async function sitemap({
-  params,
-}: {
-  params: { id: string }
+export default async function sitemap(props: {
+  id: Promise<number>
 }): Promise<MetadataRoute.Sitemap> {
-  const page = Number.parseInt(params.id, 10)
+  const page = await props.id
   const start = Number.isFinite(page) ? page * 50000 : 0
   const tournaments = await db.tournament.findMany({
     select: { id: true, createdAt: true },
